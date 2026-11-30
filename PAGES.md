@@ -26,3 +26,6 @@ The globe now has an orbitable orthographic coastline layer, sourced from [Natur
 
 ## Evidence Ledger
 The page validates snapshot metadata before rendering. The timeline ribbon shows loaded records per dated period, filtered by host and region, and clicks update the shared timeline. The active source panel shows only sources supporting selected records. The manual Pages workflow runs tests before uploading the docs artifact; no deployment has been triggered.
+
+## v0.5 QA and accessibility
+Added high-DPI globe rendering, reduced-motion CSS, skip link, validated shared state, selected-record CSV export, structured public guidance records and browser smoke workflow. Re-ran 34 prior logic assertions; 8 new view-state assertions passed using a URLSearchParams test double in a JavaScript harness. Native Node test execution and Playwright workflow results are not yet verified. The smoke test uses synthetic geographic data and checks fallback separately; it does not validate the actual CDN. Pages remains owner-controlled and no publish run was requested.
