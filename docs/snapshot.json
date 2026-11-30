@@ -1,0 +1,172 @@
+{
+  "asOf": "2026-11-29",
+  "metrics": [
+    {
+      "value": "1,005",
+      "label": "Reported human H5N1 cases worldwide",
+      "scope": "Since 2003 · ECDC, 24 Nov 2026",
+      "source": "ecdc"
+    },
+    {
+      "value": "480",
+      "label": "Reported associated deaths worldwide",
+      "scope": "Since 2003 · reported cases, not population risk",
+      "source": "ecdc"
+    },
+    {
+      "value": "75",
+      "label": "Confirmed US human A(H5) cases",
+      "scope": "Since 2024 · CDC, 23 Nov 2026 · not identical subtype scope",
+      "source": "cdc"
+    }
+  ],
+  "sources": {
+    "ecdc": {
+      "name": "ECDC · Global human monitoring",
+      "date": "2026-11-24",
+      "url": "https://www.ecdc.europa.eu/en/public-health-events/2005-eip-00099/2026-11-24"
+    },
+    "cdc": {
+      "name": "CDC · US human update",
+      "date": "2026-11-23",
+      "url": "https://www.cdc.gov/bird-flu/spotlights/bird-flu-update-11232026.html"
+    },
+    "woah": {
+      "name": "WOAH · Animal health vigilance",
+      "date": "2026-11-16",
+      "url": "https://www.woah.org/en/woah-calls-for-heightened-vigilance-as-reported-avian-influenza-outbreaks-rise/"
+    },
+    "fao": {
+      "name": "FAO · Sub-Saharan Africa",
+      "date": "2026-11-12",
+      "url": "https://www.fao.org/animal-health/situation-updates/sub-saharan-africa-hpai/en"
+    },
+    "species": {
+      "name": "FAO · Bird and mammal species overview",
+      "date": "2026-09-25",
+      "url": "https://www.fao.org/animal-health/situation-updates/global-aiv-with-zoonotic-potential/bird-species-affected-by-h5nx-hpai"
+    },
+    "usda": {
+      "name": "USDA APHIS · Animal health overview",
+      "date": null,
+      "url": "https://direct.aphis.usda.gov/h5n1-hpai"
+    },
+    "framework": {
+      "name": "WHO · Global One Health framework",
+      "date": "2026-09-21",
+      "url": "https://www.who.int/publications/i/item/9789240125445"
+    },
+    "clinical": {
+      "name": "CDC · Clinical guidance",
+      "date": null,
+      "url": "https://www.cdc.gov/bird-flu/hcp/clinicians-evaluating-patients/clinical-guidance-treatment.html"
+    },
+    "who": {
+      "name": "WHO · Human outbreak report",
+      "date": "2026-11-27",
+      "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON629"
+    },
+    "marine": {
+      "name": "WOAH · Marine mammal public overview",
+      "date": null,
+      "url": "https://www.woah.org/en/disease/avian-influenza/"
+    },
+    "access": {
+      "name": "WHO · Pandemic influenza preparedness",
+      "date": null,
+      "url": "https://www.who.int/initiatives/pandemic-influenza-preparedness-framework"
+    }
+  },
+  "reports": [
+    {
+      "id": "r1",
+      "region": "North America",
+      "host": "Humans",
+      "title": "US human surveillance",
+      "status": "Reported",
+      "text": "CDC reports 75 confirmed A(H5) cases since 2024. No US person-to-person spread detected in the cited update.",
+      "source": "cdc",
+      "scope": "A(H5), cumulative"
+    },
+    {
+      "id": "r2",
+      "region": "Asia",
+      "host": "Humans",
+      "title": "Recent human report",
+      "status": "Reported",
+      "text": "ECDC summarizes a recent H5N1 human detection in Asia; no additional cases reported among contacts.",
+      "source": "ecdc",
+      "scope": "H5N1, November 2026"
+    },
+    {
+      "id": "r3",
+      "region": "Global",
+      "host": "Wild birds",
+      "title": "Wild-bird reports increasing",
+      "status": "Reported",
+      "text": "WOAH describes an increase in reported outbreaks in wild birds during the preceding three weeks, without establishing a global resurgence.",
+      "source": "woah",
+      "scope": "HPAI, November 2026"
+    },
+    {
+      "id": "r4",
+      "region": "Global",
+      "host": "Poultry",
+      "title": "Poultry reports increasing",
+      "status": "Reported",
+      "text": "WOAH describes rising reported outbreaks in poultry and calls for greater preparedness and surveillance.",
+      "source": "woah",
+      "scope": "HPAI, November 2026"
+    },
+    {
+      "id": "r5",
+      "region": "North America",
+      "host": "Livestock",
+      "title": "US dairy cattle surveillance",
+      "status": "Reported",
+      "text": "USDA describes outbreaks in dairy cattle and domestic birds.",
+      "source": "usda",
+      "scope": "H5N1, source date not specified"
+    },
+    {
+      "id": "r6",
+      "region": "Africa",
+      "host": "All animals",
+      "title": "Regional reporting window",
+      "status": "No new reports in window",
+      "text": "FAO reported no new animal events in its Sub-Saharan Africa update since 8 October. This does not establish absence of infection.",
+      "source": "fao",
+      "scope": "Multiple HPAI subtypes, 8 Oct–12 Nov 2026"
+    },
+    {
+      "id": "r7",
+      "region": "Global",
+      "host": "Wild mammals",
+      "title": "Cross-species monitoring",
+      "status": "Historical / context",
+      "text": "FAO maintains an overview of bird and mammal species reported affected by H5Nx HPAI. It is not a current prevalence estimate.",
+      "source": "species",
+      "scope": "H5Nx, historical/context"
+    },
+    {
+      "id": "r8",
+      "region": "Global",
+      "host": "Marine mammals",
+      "title": "Marine wildlife surveillance",
+      "status": "Historical / context",
+      "text": "Marine wildlife is included in the observatory as a distinct conservation and surveillance domain; no current regional count loaded.",
+      "source": "framework",
+      "scope": "One Health preparedness, not a detection count"
+    },
+    {
+      "id": "r9",
+      "region": "Global",
+      "host": "Humans",
+      "title": "Human transmission status",
+      "status": "Assessment",
+      "text": "ECDC states that sustained human-to-human transmission has not been detected in its 24 November assessment.",
+      "source": "ecdc",
+      "scope": "H5N1 assessment, November 2026"
+    }
+  ]
+}
