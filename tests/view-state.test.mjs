@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import {readView,encodeView,csvCell,evidenceCSV} from "../docs/view-state.mjs";
+import {timeBounds} from "../docs/timefield.mjs";
+const cfg={clocks:["history","reports"],hosts:["All hosts","Group A"],regions:["All regions","Region A"],bounds:()=>[1,5],defaults:{clock:"reports",host:"All hosts",region:"All regions"}};
+const v={clock:"history",value:3,mode:"period",host:"Group A",region:"Region A",includeUndated:false};
+assert.deepEqual(readView(encodeView(v),cfg),v);
+assert.equal(readView(new URLSearchParams("at=999&clock=bad&host=bad"),cfg).value,5);
+assert.equal(readView(new URLSearchParams("clock=history&undated=1"),cfg).includeUndated,false);
+assert.equal(csvCell('a"b'),'"a""b"');
+assert.equal(csvCell("=1+2"),'"\'=1+2"');
+assert.equal(csvCell("  @a"),'"\'  @a"');
+assert.ok(evidenceCSV([{id:"a",region:"Region A",host:"Group A",title:"Test",status:"Context",scope:"Synthetic",year:2020,source:"s",text:"Fixture"}],{s:{date:null,url:"https://example.org"}},"history").includes('"2020","","https://example.org"'));
+assert.deepEqual(timeBounds({asOf:"2025-01-01",history:[],reports:[],metrics:[],sources:{}},"history"),[2025,2025]);
+console.log("View state and export checks passed");
