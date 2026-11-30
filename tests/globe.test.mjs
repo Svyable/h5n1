@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {project,decodeArcs,normalizeView,regionCenters} from "../docs/globe.mjs";
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9);
+const p=project(10,20,10,20);near(p.x,0);near(p.y,0);near(p.z,1);
+assert.equal(project(180,0,0,0).visible,false);
+near(project(90,0,0,0).x,1);
+near(project(0,90,0,0).y,1);
+assert.deepEqual(normalizeView(190,100),[-170,85]);
+assert.deepEqual(normalizeView(-190,-100),[170,-85]);
+assert.deepEqual(decodeArcs({transform:{scale:[2,3],translate:[10,20]},arcs:[[[1,2],[3,4],[-1,-2]]]}),[[[12,26],[18,38],[16,32]]]);
+assert.equal(Object.keys(regionCenters).length,6);
+console.log("Globe projection checks passed");
