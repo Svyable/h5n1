@@ -75,6 +75,21 @@
       "name": "WHO · Pandemic influenza preparedness",
       "date": null,
       "url": "https://www.who.int/initiatives/pandemic-influenza-preparedness-framework"
+    },
+    "history": {
+      "name": "CDC · Global historical human cases and outbreak context",
+      "date": "2026-07-13",
+      "url": "https://www.cdc.gov/bird-flu/php/surveillance/chart-epi-curve-ah5n1.html"
+    },
+    "history2020": {
+      "name": "CDC · Avian influenza history, 2020–2024",
+      "date": null,
+      "url": "https://www.cdc.gov/bird-flu/avian-timeline/2020s.html"
+    },
+    "history2024": {
+      "name": "CDC · June 2024 technical report",
+      "date": "2024-06-05",
+      "url": "https://www.cdc.gov/bird-flu/php/technical-report/h5n1-06052024.html"
     }
   },
   "reports": [
@@ -167,6 +182,74 @@
       "text": "ECDC states that sustained human-to-human transmission has not been detected in its 24 November assessment.",
       "source": "ecdc",
       "scope": "H5N1 assessment, November 2026"
+    }
+  ],
+  "history": [
+    {
+      "id": "h1",
+      "year": 1997,
+      "region": "Asia",
+      "host": "Humans",
+      "title": "First documented human H5N1 infections",
+      "status": "Reported",
+      "text": "Historical CDC records describe 18 confirmed human infections in Hong Kong.",
+      "source": "history",
+      "scope": "Historical human H5N1 reports · year precision"
+    },
+    {
+      "id": "h2",
+      "year": 1997,
+      "region": "Asia",
+      "host": "Poultry",
+      "title": "Hong Kong poultry outbreaks",
+      "status": "Reported",
+      "text": "CDC describes substantial poultry outbreaks during 1997.",
+      "source": "history",
+      "scope": "Historical H5N1 poultry outbreaks · year precision"
+    },
+    {
+      "id": "h3",
+      "year": 2003,
+      "region": "Asia",
+      "host": "Poultry",
+      "title": "Renewed poultry outbreaks in Asia",
+      "status": "Reported",
+      "text": "CDC describes renewed widespread avian outbreaks beginning in 2003.",
+      "source": "history",
+      "scope": "Historical outbreak context · year precision"
+    },
+    {
+      "id": "h4",
+      "year": 2022,
+      "region": "North America",
+      "host": "Poultry",
+      "title": "North American poultry reporting",
+      "status": "Reported",
+      "text": "CDC documents H5N1 outbreaks in domestic birds in 2022.",
+      "source": "history2020",
+      "scope": "Historical poultry reporting · year precision"
+    },
+    {
+      "id": "h5",
+      "year": 2022,
+      "region": "Europe",
+      "host": "Humans",
+      "title": "Human infections reported in Europe",
+      "status": "Reported",
+      "text": "CDC's historical timeline includes reported human H5N1 infections in Europe in 2022.",
+      "source": "history2020",
+      "scope": "Historical human reports · year precision"
+    },
+    {
+      "id": "h6",
+      "year": 2024,
+      "region": "North America",
+      "host": "Livestock",
+      "title": "Dairy cattle outbreaks documented",
+      "status": "Reported",
+      "text": "CDC's June 2024 report describes H5N1 outbreaks in US dairy cattle.",
+      "source": "history2024",
+      "scope": "Historical livestock reports · year precision"
     }
   ]
 }
