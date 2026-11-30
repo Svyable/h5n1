@@ -20,6 +20,12 @@ try{
  await page.locator("#selected-date").filter({hasText:date}).waitFor();
  assert.equal(await page.locator("#selected-date").innerText(),date);
  assert.ok(await page.locator("#clinical-library article").count()>0);
+ await page.fill("#clinical-search","impossible string");assert.equal(await page.locator("#clinical-library article").count(),0);
+ await page.fill("#clinical-search","");assert.ok(await page.locator("#clinical-library article").count()>0);
+ assert.equal(await page.locator("#source-audit .audit-cell").count(),4);
+ await page.selectOption("#clock","history");await page.locator("#evidence-ribbon button").first().click();
+ await page.click("#next-record");assert.equal(await page.locator("#selected-date").innerText(),"2003");
+ const download=page.waitForEvent("download");await page.click("#export-view");assert.match((await download).suggestedFilename(),/\.csv$/);
  await page.setViewportSize({width:390,height:844});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"Mobile page overflows viewport");
  assert.deepEqual(errors,[]);
