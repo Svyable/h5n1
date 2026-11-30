@@ -7,7 +7,7 @@ H5N1 is the first disease-specific deployment. Working names (not trademark-clea
 | Outbreak Atlas | Globe and geographic reporting layers | Orbitable orthographic coastline view with schematic fallback |
 | Timefield | Pure date filtering, replay and synchronized state | Implemented in docs/timefield.mjs |
 | Host Spectrum | Broad human, animal and environmental categories | Filters implemented; coverage partial |
-| Evidence Ledger | Source records, dates, evidence status and revisions | Source display implemented; revision ledger planned |
+| Evidence Ledger | Source records, dates, evidence status and revisions | Snapshot validation, coverage ribbon and active sources implemented; revisions planned |
 | Therapeutic Atlas | Published clinical evidence | Resource links; atlas planned |
 | Readiness Index | Preparedness and equitable access evidence | Resource links; methodology planned |
 
