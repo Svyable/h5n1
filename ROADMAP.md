@@ -58,3 +58,6 @@ Structured public guidance resources now distinguish clinical guidance, preventi
 
 ## v0.6 priorities
 Publisher-page audits and historical coverage must be completed before a scientific release. The initial audit is partial. Next verify hosted browser and native Node runs, cache geographic assets, review source claims independently, and expand public aggregate evidence only when provenance and scope are documented. Pages activation remains owner-controlled.
+
+## v0.7 build portability
+Local geographic asset staging and reusable host presentation configuration implemented. Next verify hosted CI, complete the generic static shell, add offline preview packaging, and continue source review and aggregate evidence coverage. Pages remains owner-controlled.
