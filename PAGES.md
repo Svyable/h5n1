@@ -1,6 +1,6 @@
 # Outbreak Atlas — GitHub Pages implementation
 
-The static site is in docs/. In repository Settings → Pages choose Deploy from a branch, main, /docs, then Save. The expected project URL after GitHub confirms deployment is https://svyable.github.io/h5n1/. Pages enablement and live deployment have not been verified.
+The static site is in docs/. Choose Settings → Pages → Source: GitHub Actions, then Actions → Publish Outbreak Atlas → Run workflow on main. The workflow is manual-only and does not enable Pages itself. Alternatively use Deploy from a branch, main, /docs; do not use both deployment modes. The expected project URL after GitHub confirms deployment is https://svyable.github.io/h5n1/. Pages enablement and live deployment have not been verified.
 
 ## v0.1
 Responsive, dependency-free dashboard, schematic interactive regional globe, host/region filters, clinical and readiness resources, source registry and downloadable aggregate snapshot. No geographic precision, patient records or live data. The initial data is curated, not a complete survey. Global totals and US totals differ in scope and are not summed.
@@ -23,3 +23,6 @@ Timefield now reads snapshot.json directly and replays sparse historical event y
 ## Geographic renderer and shareable views
 
 The globe now has an orbitable orthographic coastline layer, sourced from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) via [world-atlas](https://github.com/topojson/world-atlas) version 2.0.2. Basemap loading failure retains the labeled schematic fallback. Regional markers are illustrative reporting-region centers. Host coverage counts loaded records. Share links preserve temporal and host/region state, not camera angle. Ten projection/decoding assertions passed against the committed module in a JavaScript harness, and static DOM ID checks found no missing references. Browser, actual CDN fetch, Pages and GitHub Actions remain unverified.
+
+## Evidence Ledger
+The page validates snapshot metadata before rendering. The timeline ribbon shows loaded records per dated period, filtered by host and region, and clicks update the shared timeline. The active source panel shows only sources supporting selected records. The manual Pages workflow runs tests before uploading the docs artifact; no deployment has been triggered.
