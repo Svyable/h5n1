@@ -17,7 +17,7 @@ Event-year mode is a sparse retrospective chronology, not a complete historical 
 
 ## Globe and state sharing
 
-The disease-independent globe module uses Natural Earth 1:110m land boundaries via pinned world-atlas 2.0.2 data. No external executable code is loaded. The canvas is an orthographic geographic projection with drag/keyboard orbit, broad region picking, and a schematic fallback when the data request fails. Share links preserve date, clock, window, host, region and undated-context selection. Host coverage counts evidence records, not cases or incidence.
+The disease-independent globe module uses Natural Earth 1:110m land boundaries via pinned world-atlas 2.0.2 data staged during the manual release build. Browser requests use a same-origin asset; no third-party executable code is loaded. The canvas is an orthographic geographic projection with drag/keyboard orbit, broad region picking, and a schematic fallback when the data request fails. Share links preserve date, clock, window, host, region and undated-context selection. Host coverage counts evidence records, not cases or incidence.
 
 ## Next build
 - Geographic Earth coastline renderer implemented; next validate browser and touch behavior, add local basemap caching and optional attributed imagery.
@@ -32,3 +32,6 @@ The disease-independent globe module uses Natural Earth 1:110m land boundaries v
 
 ## Evidence audit and navigation
 The source registry separates publication dates from dated publisher-page checks. The clinical guidance library is searchable. Timefield supports jumping to existing dated records as well as continuous calendar scrubbing; selected-period headline metrics respect publication boundaries. No historical disease counts are inferred.
+
+## Portability boundary
+Presentation data is loaded from the snapshot; shared application, stylesheet, globe, time, and evidence modules are separate. Static HTML still contains H5N1-specific fallback copy and resource links; a fully configurable shell remains a later milestone. The public-domain geographic asset is validated and packaged at build time with attribution and a content hash.
