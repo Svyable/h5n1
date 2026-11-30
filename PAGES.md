@@ -1,0 +1,18 @@
+# Magnetosphere — GitHub Pages implementation
+
+The static site is in docs/. In repository Settings → Pages choose Deploy from a branch, main, /docs, then Save. The expected project URL after GitHub confirms deployment is https://svyable.github.io/h5n1/. Pages enablement and live deployment have not been verified.
+
+## v0.1
+Responsive, dependency-free dashboard, schematic interactive regional globe, host/region filters, clinical and readiness resources, source registry and downloadable aggregate snapshot. No geographic precision, patient records or live data. The initial data is curated, not a complete survey. Global totals and US totals differ in scope and are not summed.
+
+## Next milestones
+- M1: extract embedded snapshot into one versioned data source, generate static page reproducibly, add schema validation and CI checks, link and keyboard/mobile testing.
+- M2: create region-level and broad host-category public reporting adapters with documented source terms, missingness, revision tracking and human review. Never substitute missing records for zero.
+- M3: add time-window filters, aggregate historical trends, reporting coverage panels and conservation impact evidence; no predictive pathogen capability or transmission-route analysis.
+- M4: add independently assessed clinical literature, official prevention and readiness guidance, and access barriers.
+- M5: independent clinical, veterinary, epidemiology and biosecurity review before presenting the system as a comprehensive evidence service.
+
+Public site does not publish pathogen sequences, genetic analyses, experimental protocols, individual patient records or detailed outbreak locations. Scope is aggregate public-health information.
+
+## QA status
+Initial static implementation. Browser, accessibility and deployment tests are not yet run. Snapshot and embedded data were generated together; future edits require reproducible generation rather than manual divergence.
