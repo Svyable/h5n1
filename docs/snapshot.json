@@ -90,6 +90,26 @@
       "name": "CDC · June 2024 technical report",
       "date": "2024-06-05",
       "url": "https://www.cdc.gov/bird-flu/php/technical-report/h5n1-06052024.html"
+    },
+    "whoGuideline": {
+      "name": "WHO · Clinical practice guidelines for influenza",
+      "date": "2024-09-12",
+      "url": "https://www.who.int/publications/i/item/9789240097759/"
+    },
+    "cdcPrevention": {
+      "name": "CDC · Preventing bird flu infections",
+      "date": null,
+      "url": "https://www.cdc.gov/bird-flu/prevention/"
+    },
+    "whoAccess": {
+      "name": "WHO · Pandemic influenza preparedness framework, second edition",
+      "date": null,
+      "url": "https://www.who.int/publications/i/item/9789240024854/"
+    },
+    "whoProducts": {
+      "name": "WHO · Pandemic influenza product preparedness",
+      "date": null,
+      "url": "https://www.who.int/teams/global-influenza-programme/public-health-preparedness/pandemic-influenza-products"
     }
   },
   "reports": [
@@ -250,6 +270,58 @@
       "text": "CDC's June 2024 report describes H5N1 outbreaks in US dairy cattle.",
       "source": "history2024",
       "scope": "Historical livestock reports · year precision"
+    }
+  ],
+  "schemaVersion": 1,
+  "disease": {
+    "name": "H5N1",
+    "subtitle": "Avian influenza · One Health observatory",
+    "review": "Curated snapshot; independent scientific review pending"
+  },
+  "resources": [
+    {
+      "id": "clinical-1",
+      "section": "Therapeutic Atlas",
+      "category": "Clinical guidance",
+      "title": "Influenza clinical practice guidelines",
+      "source": "whoGuideline",
+      "scope": "International; includes severe, non-severe and zoonotic influenza",
+      "summary": "WHO evidence-based clinical guidance for qualified healthcare professionals.",
+      "limitation": "Guidance is not an H5N1-specific cure or a patient-level treatment decision.",
+      "review": "Source checked; independent review pending"
+    },
+    {
+      "id": "clinical-2",
+      "section": "Therapeutic Atlas",
+      "category": "Prevention guidance",
+      "title": "Bird flu prevention",
+      "source": "cdcPrevention",
+      "scope": "US public-health guidance",
+      "summary": "Official prevention information for the public.",
+      "limitation": "Follow current local public-health advice; page update date not recorded in this snapshot.",
+      "review": "Source checked; independent review pending"
+    },
+    {
+      "id": "ready-1",
+      "section": "Readiness Index",
+      "category": "Access framework",
+      "title": "Equitable pandemic influenza response",
+      "source": "whoAccess",
+      "scope": "International policy",
+      "summary": "Framework for pandemic preparedness and equitable access to medical countermeasures.",
+      "limitation": "A policy framework is not a measurement of current supply or local readiness.",
+      "review": "Source checked; independent review pending"
+    },
+    {
+      "id": "ready-2",
+      "section": "Readiness Index",
+      "category": "Preparedness guidance",
+      "title": "Planning access and deployment",
+      "source": "whoProducts",
+      "scope": "International policy and planning resources",
+      "summary": "WHO resources on planning access to pandemic influenza products.",
+      "limitation": "No stockpile estimates or country readiness scores are inferred.",
+      "review": "Source checked; independent review pending"
     }
   ]
 }
