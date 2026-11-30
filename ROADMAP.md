@@ -55,3 +55,6 @@ A manual GitHub Actions Pages workflow is staged for owner activation. Evidence 
 
 ## v0.5 quality pass
 Structured public guidance resources now distinguish clinical guidance, prevention, equitable access and preparedness policy, each with explicit limitations and review status. Improve actual browser behavior using the independent browser workflow, then expand sourced evidence and historical aggregate coverage with qualified review. No new disease incidence data or clinical efficacy estimates were inferred.
+
+## v0.6 priorities
+Publisher-page audits and historical coverage must be completed before a scientific release. The initial audit is partial. Next verify hosted browser and native Node runs, cache geographic assets, review source claims independently, and expand public aggregate evidence only when provenance and scope are documented. Pages activation remains owner-controlled.
