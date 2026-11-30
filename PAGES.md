@@ -6,16 +6,16 @@ The static site is in docs/. In repository Settings → Pages choose Deploy from
 Responsive, dependency-free dashboard, schematic interactive regional globe, host/region filters, clinical and readiness resources, source registry and downloadable aggregate snapshot. No geographic precision, patient records or live data. The initial data is curated, not a complete survey. Global totals and US totals differ in scope and are not summed.
 
 ## Next milestones
-- M1: extract embedded snapshot into one versioned data source, generate static page reproducibly, add schema validation and CI checks, link and keyboard/mobile testing.
+- M1: extend the single snapshot schema and CI checks, verify source links and keyboard/mobile behavior.
 - M2: create region-level and broad host-category public reporting adapters with documented source terms, missingness, revision tracking and human review. Never substitute missing records for zero.
-- M3: add time-window filters, aggregate historical trends, reporting coverage panels and conservation impact evidence; no predictive pathogen capability or transmission-route analysis.
+- M3: expand existing time-window filters with aggregate historical trends, reporting coverage panels and conservation impact evidence; no predictive pathogen capability or transmission-route analysis.
 - M4: add independently assessed clinical literature, official prevention and readiness guidance, and access barriers.
 - M5: independent clinical, veterinary, epidemiology and biosecurity review before presenting the system as a comprehensive evidence service.
 
 Public site does not publish pathogen sequences, genetic analyses, experimental protocols, individual patient records or detailed outbreak locations. Scope is aggregate public-health information.
 
 ## QA status
-Initial static implementation. Browser, accessibility and deployment tests are not yet run. Snapshot and embedded data were generated together; future edits require reproducible generation rather than manual divergence.
+Initial static implementation. Browser, accessibility and deployment tests are not yet run. The interface now loads snapshot.json directly. Fourteen temporal logic assertions passed against the committed module and dataset in a JavaScript harness; the Node test file and browser deployment remain to be verified.
 
 ## Temporal interface
 Timefield now reads snapshot.json directly and replays sparse historical event years or dated source reports. Historical replay does not assert active infection or complete geographic coverage. Run `node tests/timefield.test.mjs` for temporal filtering checks; browser and deployment tests remain pending.
