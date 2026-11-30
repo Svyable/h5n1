@@ -10,6 +10,7 @@ export function validateSnapshot(d){
  for(const [id,s] of Object.entries(d.sources)){
   if(!s||!nonblank(s.name)||!nonblank(s.url)||!/^https:\/\//.test(s.url))errors.push("Invalid source: "+id);
   if(s&&s.date!==null&&(!validDate(s.date)||s.date>d.asOf))errors.push("Invalid or future source date: "+id);
+  if(s?.checkedOn!==undefined&&(!validDate(s.checkedOn)||!nonblank(s.checkStatus)))errors.push("Invalid source verification metadata: "+id);
  }
  const ids=new Set();
  for(const key of ["reports","history","metrics"]){
@@ -46,4 +47,13 @@ export function coverageBins(d,{clock,host="All hosts",region="All regions"}){
 export function sourceCoverage(d,records){
  const used=new Set(records.map(r=>r.source));
  return Object.entries(d.sources).filter(([id])=>used.has(id)).map(([id,s])=>({id,name:s.name,date:s.date,url:s.url,records:records.filter(r=>r.source===id).length})).sort((a,b)=>a.name.localeCompare(b.name));
+}
+
+export function sourceAudit(d){
+ const sources=Object.values(d.sources),checked=sources.filter(s=>s.checkedOn&&s.checkStatus);
+ return {total:sources.length,checked:checked.length,unchecked:sources.length-checked.length,undated:sources.filter(s=>!s.date).length};
+}
+export function searchResources(resources,query="",section=""){
+ const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ return resources.filter(r=>(!section||r.section===section)&&terms.every(t=>[r.category,r.title,r.scope,r.summary,r.limitation].join(" ").toLowerCase().includes(t)));
 }
