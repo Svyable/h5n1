@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {validateSnapshot,coverageBins,sourceCoverage} from "../docs/ledger.mjs";
+const d=JSON.parse(readFileSync(new URL("../docs/snapshot.json",import.meta.url),"utf8"));
+assert.deepEqual(validateSnapshot(d),[]);
+const fixture={asOf:"2025-03-01",sources:{a:{name:"Synthetic archive",url:"https://example.org/a",date:"2025-02-01"},b:{name:"Undated archive",url:"https://example.org/b",date:null}},metrics:[],history:[{id:"x",region:"Region A",host:"Group A",title:"Example",status:"Context",text:"Non-biological fixture",scope:"Example",year:2020,source:"a"}],reports:[{id:"y",region:"Region A",host:"Group A",title:"Example",status:"Context",text:"Non-biological fixture",scope:"Example",source:"a"},{id:"z",region:"Region B",host:"Group B",title:"Example",status:"Context",text:"Non-biological fixture",scope:"Example",source:"b"}]};
+assert.deepEqual(validateSnapshot(fixture),[]);
+assert.deepEqual(coverageBins(fixture,{clock:"history"}),[{time:2020,count:1}]);
+assert.deepEqual(coverageBins(fixture,{clock:"reports"}),[{time:"2025-02-01",count:1}]);
+assert.deepEqual(coverageBins(fixture,{clock:"reports",region:"Region B"}),[]);
+assert.equal(sourceCoverage(fixture,fixture.reports).length,2);
+assert.equal(sourceCoverage(fixture,fixture.history)[0].records,1);
+assert.ok(validateSnapshot({...fixture,asOf:"2025-02-30"}).length);
+assert.ok(validateSnapshot({...fixture,reports:[fixture.reports[0],fixture.reports[0]]}).some(e=>e.includes("Duplicate")));
+assert.ok(validateSnapshot({...fixture,reports:[{...fixture.reports[0],source:"missing"}]}).some(e=>e.includes("Unknown source")));
+console.log("Evidence Ledger checks passed");
