@@ -350,5 +350,45 @@
       "review": "Publisher page checked; independent review pending"
     }
   ],
-  "revision": "2026-11-30"
+  "revision": "2026-11-30",
+  "presentation": {
+    "hosts": [
+      {
+        "name": "Humans",
+        "description": "Human cases and public-health assessments."
+      },
+      {
+        "name": "Wild birds",
+        "description": "Wildlife reporting and biodiversity impacts."
+      },
+      {
+        "name": "Poultry",
+        "description": "Domestic birds and agricultural health."
+      },
+      {
+        "name": "Livestock",
+        "description": "Farmed mammal surveillance."
+      },
+      {
+        "name": "Wild mammals",
+        "description": "Terrestrial wildlife monitoring."
+      },
+      {
+        "name": "Marine mammals",
+        "description": "Marine conservation and surveillance coverage."
+      },
+      {
+        "name": "Companion animals",
+        "description": "Coverage not yet loaded."
+      },
+      {
+        "name": "Environmental health",
+        "description": "Coverage not yet loaded."
+      },
+      {
+        "name": "All animals",
+        "description": "Cross-host regional reports not separated by species."
+      }
+    ]
+  }
 }
