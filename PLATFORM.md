@@ -8,8 +8,8 @@ H5N1 is the first disease-specific deployment. Working names (not trademark-clea
 | Timefield | Pure date filtering, replay and synchronized state | Implemented in docs/timefield.mjs |
 | Host Spectrum | Broad human, animal and environmental categories | Filters implemented; coverage partial |
 | Evidence Ledger | Source records, dates, evidence status and revisions | Snapshot validation, coverage ribbon and active sources implemented; revisions planned |
-| Therapeutic Atlas | Published clinical evidence | Resource links; atlas planned |
-| Readiness Index | Preparedness and equitable access evidence | Resource links; methodology planned |
+| Therapeutic Atlas | Published clinical evidence | Structured official guidance library; independent clinical review and direct human evidence atlas pending |
+| Readiness Index | Preparedness and equitable access evidence | Structured preparedness resources; no readiness score computed |
 
 ## Temporal semantics
 
@@ -26,3 +26,6 @@ The disease-independent globe module uses Natural Earth 1:110m land boundaries v
 - Expand geographic and host coverage using authoritative public aggregate data; mark gaps, avoid extrapolation and detailed biological or outbreak-location data.
 - Reusable modules independent of H5N1; adapters and disease vocabulary separate from shared UI. Validate with non-biological synthetic fixtures and documented source review.
 - Verify browser, touch, keyboard, reduced motion, deployment and CI. No claim of comprehensive global surveillance until independently assessed.
+
+## Shared view-state and export
+`docs/view-state.mjs` validates share parameters and encodes selected aggregate records as CSV with spreadsheet formula-injection protection. `docs/globe.mjs` coalesces redraws into animation frames and supports high-DPI output. Dataset schema v1 includes disease metadata and separately classified guidance resources. Global totals are hidden when a region or host filter is selected to avoid misleading scope.
