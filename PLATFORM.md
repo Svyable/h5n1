@@ -29,3 +29,6 @@ The disease-independent globe module uses Natural Earth 1:110m land boundaries v
 
 ## Shared view-state and export
 `docs/view-state.mjs` validates share parameters and encodes selected aggregate records as CSV with spreadsheet formula-injection protection. `docs/globe.mjs` coalesces redraws into animation frames and supports high-DPI output. Dataset schema v1 includes disease metadata and separately classified guidance resources. Global totals are hidden when a region or host filter is selected to avoid misleading scope.
+
+## Evidence audit and navigation
+The source registry separates publication dates from dated publisher-page checks. The clinical guidance library is searchable. Timefield supports jumping to existing dated records as well as continuous calendar scrubbing; selected-period headline metrics respect publication boundaries. No historical disease counts are inferred.
