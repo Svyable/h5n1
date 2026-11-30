@@ -61,3 +61,6 @@ Publisher-page audits and historical coverage must be completed before a scienti
 
 ## v0.7 build portability
 Local geographic asset staging and reusable host presentation configuration implemented. Next verify hosted CI, complete the generic static shell, add offline preview packaging, and continue source review and aggregate evidence coverage. Pages remains owner-controlled.
+
+## Global Access — worldwide public usefulness
+The new [Global Access page](docs/global.html) links all six WHO administrative regions, official WHO fact sheets in six languages, role-specific prevention/preparedness pathways and global One Health institutions. It is a text-first, printable, no-JavaScript public resource and has a reusable [directory JSON](docs/global-directory.json). Publisher pages and regional office listings were checked on 2026-11-30; this is not independent clinical validation, a comprehensive local ministry directory, or a guarantee of availability. WHO administrative regions are distinct from the globe's broad geographic reporting bins. No new outbreak incidence estimates or sensitive biological data were added. Next: native-language UI review with qualified translators, national-authority directory coverage, accessible browser testing and periodic link checks.
