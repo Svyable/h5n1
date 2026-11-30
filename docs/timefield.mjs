@@ -16,11 +16,17 @@ export function selectRecords(dataset,{clock,value,accumulate=false,includeUndat
   const n=dayNumber(date);return accumulate?n<=value:n===value;
  });
 }
-export function selectMetrics(dataset,clock,value){
+export function selectMetrics(dataset,clock,value,accumulate=true){
  if(clock==="history")return [];
- return dataset.metrics.filter(m=>{const date=dataset.sources[m.source]?.date;return date&&dayNumber(date)<=value});
+ return dataset.metrics.filter(m=>{const date=dataset.sources[m.source]?.date;return date&&(accumulate?dayNumber(date)<=value:dayNumber(date)===value)});
 }
 export function regionalState(records,region){
  const own=records.filter(r=>r.region===region);
  return own.some(r=>r.status==="Reported")?"reported":own.length?"context":"unknown";
+}
+
+// Navigate existing dated records, not an interpolated disease trajectory.
+export function nextEvidencePeriod(periods,value,direction){
+ const sorted=[...new Set(periods)].filter(Number.isFinite).sort((a,b)=>a-b);
+ return direction<0?[...sorted].reverse().find(n=>n<value)??value:sorted.find(n=>n>value)??value;
 }
