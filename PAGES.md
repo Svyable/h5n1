@@ -19,3 +19,7 @@ Initial static implementation. Browser, accessibility and deployment tests are n
 
 ## Temporal interface
 Timefield now reads snapshot.json directly and replays sparse historical event years or dated source reports. Historical replay does not assert active infection or complete geographic coverage. Run `node tests/timefield.test.mjs` for temporal filtering checks; browser and deployment tests remain pending.
+
+## Geographic renderer and shareable views
+
+The globe now has an orbitable orthographic coastline layer, sourced from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) via [world-atlas](https://github.com/topojson/world-atlas) version 2.0.2. Basemap loading failure retains the labeled schematic fallback. Regional markers are illustrative reporting-region centers. Host coverage counts loaded records. Share links preserve temporal and host/region state, not camera angle. Ten projection/decoding assertions passed against the committed module in a JavaScript harness, and static DOM ID checks found no missing references. Browser, actual CDN fetch, Pages and GitHub Actions remain unverified.
