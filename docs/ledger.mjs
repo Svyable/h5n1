@@ -19,7 +19,15 @@ export function validateSnapshot(d){
    if(key==="metrics"){for(const field of ["value","label","scope"])if(!nonblank(r[field]))errors.push("Missing metric "+field);continue}
    for(const field of ["id","region","host","title","status","text","scope"])if(!nonblank(r[field]))errors.push("Missing "+field+" in "+key);
    if(ids.has(r.id))errors.push("Duplicate record ID: "+r.id);ids.add(r.id);
-   if(key==="history"&&(!Number.isInteger(r.year)||r.year<1||r.year>Number(d.asOf?.slice(0,4))))errors.push("Invalid event year: "+r.id);
+   if(key==="history"&&(!Number.isInteger(r.year)||r.year<1||r.year>Number(typeof d.asOf==="string"?d.asOf.slice(0,4):NaN)))errors.push("Invalid event year: "+r.id);
+  }
+ }
+ if(d.resources!==undefined){
+  if(!Array.isArray(d.resources))errors.push("Resources must be an array");
+  else for(const r of d.resources){
+   if(!r||!Object.hasOwn(d.sources,r.source)){errors.push("Unknown resource source");continue}
+   for(const field of ["id","section","category","title","scope","summary","limitation","review"])if(!nonblank(r[field]))errors.push("Missing resource "+field);
+   if(ids.has(r.id))errors.push("Duplicate record ID: "+r.id);ids.add(r.id);
   }
  }
  return errors;
