@@ -1,8 +1,10 @@
 // Timefield: disease-independent temporal filtering for aggregate public reports.
 // Two clocks: retrospective event years and dated source publications.
 export function timeBounds(dataset,clock){
- const vals=clock==="history"?dataset.history.map(r=>r.year):dataset.reports.map(r=>dataset.sources[r.source]?.date).filter(Boolean).map(dayNumber);
- return [Math.min(...vals),clock==="history"?Math.max(...vals):Math.max(...vals,dayNumber(dataset.asOf))];
+ const vals=clock==="history"?dataset.history.map(r=>r.year):[...dataset.reports,...dataset.metrics].map(r=>dataset.sources[r.source]?.date).filter(Boolean).map(dayNumber);
+ const fallback=clock==="history"?Number(dataset.asOf.slice(0,4)):dayNumber(dataset.asOf);
+ if(!vals.length)return [fallback,fallback];
+ return [Math.min(...vals),clock==="history"?Math.max(...vals):Math.max(...vals,fallback)];
 }
 export function dayNumber(s){return Date.parse(s+"T00:00:00Z")/86400000}
 export function isoDay(n){return new Date(n*86400000).toISOString().slice(0,10)}
