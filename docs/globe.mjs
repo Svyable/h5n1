@@ -1,4 +1,5 @@
 // Outbreak Atlas: reusable orthographic geography, no disease-specific inputs.
+import {validateBasemap,basemapPath} from './basemap.mjs';
 const rad=Math.PI/180;
 export const regionCenters=Object.freeze({"North America":[-100,45],"South America":[-60,-15],"Europe":[20,52],"Africa":[20,4],"Asia":[100,40],"Oceania":[140,-25]});
 export function project(lon,lat,centerLon,centerLat){
@@ -20,7 +21,7 @@ export function mountGlobe({canvas,status,fallback,selectRegion}){
  function path(coords){ctx.beginPath();let drawing=false;for(const [a,b] of coords){const p=project(a,b,lon,lat);if(!p.visible){drawing=false;continue}const [x,y]=screen(p);if(drawing)ctx.lineTo(x,y);else ctx.moveTo(x,y);drawing=true}ctx.stroke()}
  function draw(){
   if(!arcs||!ctx)return;
-  const ratio=Math.min(window.devicePixelRatio||1,2);if(canvas.width!==640*ratio||canvas.height!==470*ratio){canvas.width=Math.round(640*ratio);canvas.height=Math.round(470*ratio)}ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,640,470);ctx.save();
+  const ratio=Math.min(window.devicePixelRatio||1,2);if(canvas.width!==Math.round(640*ratio)||canvas.height!==Math.round(470*ratio)){canvas.width=Math.round(640*ratio);canvas.height=Math.round(470*ratio)}ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,640,470);ctx.save();
   const halo=ctx.createRadialGradient(320,220,radius-2,320,220,radius+24);halo.addColorStop(0,"rgba(83,190,215,.22)");halo.addColorStop(1,"rgba(83,190,215,0)");ctx.fillStyle=halo;ctx.beginPath();ctx.arc(...center,radius+24,0,Math.PI*2);ctx.fill();
   const grad=ctx.createRadialGradient(250,145,15,320,220,radius);grad.addColorStop(0,"#1f5265");grad.addColorStop(1,"#091b29");
   ctx.beginPath();ctx.arc(...center,radius,0,2*Math.PI);ctx.fillStyle=grad;ctx.fill();ctx.clip();
@@ -40,7 +41,7 @@ export function mountGlobe({canvas,status,fallback,selectRegion}){
  canvas.addEventListener("pointerup",e=>{if(!drag)return;if(!drag.moved){const [x,y]=pos(e),p=points.find(p=>Math.hypot(p.x-x,p.y-y)<14);if(p)selectRegion(p.name)}drag=null});
  canvas.addEventListener("pointercancel",()=>{drag=null});canvas.addEventListener("lostpointercapture",()=>{drag=null});
  canvas.addEventListener("keydown",e=>{const offsets={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,15],ArrowDown:[0,-15]};if(offsets[e.key]){e.preventDefault();view(lon+offsets[e.key][0],lat+offsets[e.key][1])}});
- if(ctx)fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json").then(r=>{if(!r.ok)throw Error("Basemap HTTP "+r.status);return r.json()}).then(t=>{arcs=decodeArcs(t);if(!arcs.length)throw Error("Empty basemap");canvas.hidden=false;fallback.hidden=true;status.textContent="Geographic coastlines loaded · drag or use arrow keys to orbit. Markers represent broad regions.";draw()}).catch(()=>{status.textContent="Geographic basemap unavailable · schematic fallback shown.";canvas.hidden=true;fallback.hidden=false});
+ if(ctx)fetch(basemapPath,{signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw Error("Basemap HTTP "+r.status);return r.json()}).then(t=>{if(!validateBasemap(t))throw Error("Invalid geographic topology");arcs=decodeArcs(t);if(!arcs.length)throw Error("Empty basemap");canvas.hidden=false;fallback.hidden=true;status.textContent="Geographic coastlines loaded · drag or use arrow keys to orbit. Markers represent broad regions.";draw()}).catch(()=>{status.textContent="Geographic basemap unavailable · schematic fallback shown.";canvas.hidden=true;fallback.hidden=false});
  else status.textContent="Canvas unavailable · schematic fallback shown.";
  return {update(next,region){states=next;selected=region;schedule()},focus(region){if(regionCenters[region])view(...regionCenters[region])},reset(){view(10,20)},rotate(delta){view(lon+delta,lat)}};
 }
