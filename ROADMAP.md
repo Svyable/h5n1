@@ -52,3 +52,6 @@ Synchronize geographic view, host filters and temporal evidence with separate ev
 
 ## Deployment and evidence integrity
 A manual GitHub Actions Pages workflow is staged for owner activation. Evidence Ledger now validates snapshots, presents dated evidence coverage and synchronizes selected-view provenance. Next: source verification and review, historical aggregate coverage, local geographic assets and real browser accessibility QA. Do not equate evidence-record counts with infections or incidence.
+
+## v0.5 quality pass
+Structured public guidance resources now distinguish clinical guidance, prevention, equitable access and preparedness policy, each with explicit limitations and review status. Improve actual browser behavior using the independent browser workflow, then expand sourced evidence and historical aggregate coverage with qualified review. No new disease incidence data or clinical efficacy estimates were inferred.
