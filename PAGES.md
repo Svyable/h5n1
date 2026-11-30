@@ -1,4 +1,4 @@
-# Magnetosphere — GitHub Pages implementation
+# Outbreak Atlas — GitHub Pages implementation
 
 The static site is in docs/. In repository Settings → Pages choose Deploy from a branch, main, /docs, then Save. The expected project URL after GitHub confirms deployment is https://svyable.github.io/h5n1/. Pages enablement and live deployment have not been verified.
 
@@ -16,3 +16,6 @@ Public site does not publish pathogen sequences, genetic analyses, experimental 
 
 ## QA status
 Initial static implementation. Browser, accessibility and deployment tests are not yet run. Snapshot and embedded data were generated together; future edits require reproducible generation rather than manual divergence.
+
+## Temporal interface
+Timefield now reads snapshot.json directly and replays sparse historical event years or dated source reports. Historical replay does not assert active infection or complete geographic coverage. Run `node tests/timefield.test.mjs` for temporal filtering checks; browser and deployment tests remain pending.
