@@ -39,10 +39,13 @@ Reduce the delay between trustworthy evidence becoming available and its respons
 ## Boundaries
 Open software, bibliographic metadata and privacy-preserving aggregate public-health evidence. Sensitive genomic material, pathogen optimization, reconstruction, experimental protocols and sequence analysis workflows are outside repository scope. Refer such work to authorized institutional programs. No patient-specific advice or autonomous clinical decisions.
 
-## Magnetosphere observatory — priority implementation
+## Outbreak Atlas observatory — priority implementation
 
 The GitHub Pages interface in docs/ is now the main public delivery surface. See [PAGES.md](PAGES.md) for setup and QA status. v0.1 contains a dated, partial aggregate evidence snapshot, schematic region visualization, host filters, clinical resources, readiness resources and source registry.
 
 Priority order: (1) verify Pages deployment and browser/accessibility behavior, (2) establish reproducible snapshot generation and objective CI gates, (3) expand country/region-level aggregate coverage from authoritative public sources and display coverage gaps explicitly, (4) add historical reporting windows and broad animal host layers, (5) build an independently reviewed clinical evidence atlas and preparedness resources. The goal is a planetary One Health observatory, not a predictive pathogen model or a live comprehensive outbreak map.
 
 Track reporting completeness, date of source check, data scope and independent review status as first-class interface elements. Distinguish human cases, animal outbreaks and animal detections; never sum incompatible units or equate absence of reports with absence of disease.
+
+## Timefield priority
+Synchronize geographic view, host filters and temporal evidence with separate event and publication clocks. See [PLATFORM.md](PLATFORM.md). Prioritize verified historical aggregate coverage and an orbitable geographically accurate globe, not simulated spread.
