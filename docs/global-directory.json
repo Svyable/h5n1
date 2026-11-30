@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "checkedOn": "2026-11-30",
+  "scope": "Directory of official public-health resources; not an outbreak dataset or assessment of availability. WHO administrative regions are not the Atlas geographic regions.",
+  "regions": [
+    {
+      "name": "Africa",
+      "url": "https://www.afro.who.int/",
+      "resource": "Africa CDC: avian influenza",
+      "resourceURL": "https://africacdc.org/disease/avian-influenza/"
+    },
+    {
+      "name": "Americas",
+      "url": "https://www.paho.org/",
+      "resource": "PAHO: avian influenza epidemiological alert, 24 November 2026",
+      "resourceURL": "https://www.paho.org/en/documents/epiemiological-alert-epidemiological-alert-avian-influenza-ah5n1-americas-region-24"
+    },
+    {
+      "name": "Eastern Mediterranean",
+      "url": "https://www.emro.who.int/",
+      "resource": "WHO country offices",
+      "resourceURL": "https://www.who.int/about/where-we-work"
+    },
+    {
+      "name": "Europe",
+      "url": "https://www.who.int/europe",
+      "resource": "ECDC: avian influenza questions and answers",
+      "resourceURL": "https://www.ecdc.europa.eu/en/zoonotic-influenza/facts/faq-avian-influenza"
+    },
+    {
+      "name": "South-East Asia",
+      "url": "https://www.who.int/southeastasia",
+      "resource": "WHO: public-health resource pack",
+      "resourceURL": "https://www.who.int/southeastasia/publications/i/item/9789240076884"
+    },
+    {
+      "name": "Western Pacific",
+      "url": "https://www.who.int/westernpacific/",
+      "resource": "WHO: avian influenza weekly reporting",
+      "resourceURL": "https://www.who.int/westernpacific/wpro-emergencies/surveillance/avian-influenza"
+    }
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "direction": "ltr",
+      "url": "https://www.who.int/en/news-room/fact-sheets/detail/influenza-%28avian-and-other-zoonotic%29"
+    },
+    {
+      "code": "es",
+      "name": "Español",
+      "direction": "ltr",
+      "url": "https://www.who.int/es/news-room/fact-sheets/detail/influenza-%28avian-and-other-zoonotic%29"
+    },
+    {
+      "code": "fr",
+      "name": "Français",
+      "direction": "ltr",
+      "url": "https://www.who.int/fr/news-room/fact-sheets/detail/influenza-%28avian-and-other-zoonotic%29"
+    },
+    {
+      "code": "ar",
+      "name": "العربية",
+      "direction": "rtl",
+      "url": "https://www.who.int/ar/news-room/fact-sheets/detail/influenza-%28avian-and-other-zoonotic%29"
+    },
+    {
+      "code": "zh",
+      "name": "中文",
+      "direction": "ltr",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-%28avian-and-other-zoonotic%29"
+    },
+    {
+      "code": "ru",
+      "name": "Русский",
+      "direction": "ltr",
+      "url": "https://www.who.int/ru/news-room/fact-sheets/detail/influenza-%28avian-and-other-zoonotic%29"
+    }
+  ],
+  "resources": [
+    {
+      "organization": "WHO",
+      "title": "Human health and prevention",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/influenza-avian"
+    },
+    {
+      "organization": "WOAH",
+      "title": "Animal health and veterinary information",
+      "url": "https://www.woah.org/en/disease/avian-influenza/"
+    },
+    {
+      "organization": "FAO",
+      "title": "Food systems, agriculture and animal health",
+      "url": "https://www.fao.org/animal-health/animal-diseases/avian-influenza/en"
+    },
+    {
+      "organization": "WHO",
+      "title": "Public-health preparedness resource pack",
+      "url": "https://www.who.int/publications/i/item/9789240076884"
+    },
+    {
+      "organization": "WHO / FAO / WOAH / CMS",
+      "title": "Global One Health framework",
+      "url": "https://www.who.int/publications/i/item/9789240125445"
+    },
+    {
+      "organization": "WHO",
+      "title": "Country and regional offices",
+      "url": "https://www.who.int/about/where-we-work"
+    }
+  ]
+}
