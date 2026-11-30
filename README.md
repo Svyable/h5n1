@@ -39,3 +39,7 @@ Cite primary sources, record publication and retrieval dates, distinguish observ
 ## Status
 
 Founding charter; implementation and independent expert review remain outstanding. Not medical advice or a substitute for clinical care.
+
+## Magnetosphere — public observatory
+
+The [static GitHub Pages implementation](docs/index.html) is committed. It brings human and animal reporting into an interactive region/host interface with dated aggregate evidence, treatment and preparedness resources, and source provenance. See [PAGES.md](PAGES.md) for deployment and limitations, [ROADMAP.md](ROADMAP.md) for milestones, [EVIDENCE.md](EVIDENCE.md) for standards and [AGENTS.md](AGENTS.md) for contribution rules. The expected public URL after Pages is enabled is https://svyable.github.io/h5n1/ (deployment not yet verified).
