@@ -78,16 +78,28 @@
       "review": "Publisher page located; independent review pending"
     },
     {
-      "id": "authority-6",
-      "code": "GB",
-      "place": "United Kingdom",
-      "publisher": "UK Health Security Agency",
-      "title": "Guidance for management of people exposed to avian influenza",
-      "url": "https://www.gov.uk/government/publications/avian-influenza-managing-human-exposures-and-sporadic-cases/guidance-for-the-management-of-people-exposed-to-birds-or-other-animals-infected-with-influenza-ah5",
-      "language": "en",
-      "category": "Professional guidance",
+      "id": "authority-12",
+      "code": "CL",
+      "place": "Chile",
+      "publisher": "Servicio Agrícola y Ganadero",
+      "title": "Influenza Aviar (IA)",
+      "url": "https://www.sag.gob.cl/ambitos-de-accion/influenza-aviar-ia",
+      "language": "es",
+      "category": "Animal health",
       "checkedOn": "2026-12-01",
-      "review": "Publisher page located; independent review pending"
+      "review": "Publisher page located via web search; independent review pending"
+    },
+    {
+      "id": "authority-13",
+      "code": "FR",
+      "place": "France",
+      "publisher": "Anses",
+      "title": "Influenza aviaire : les risques pour la santé humaine et les mesures de prévention",
+      "url": "https://www.anses.fr/fr/actualite/influenza-aviaire-risques-sante-humaine-mesures-prevention",
+      "language": "fr",
+      "category": "Human health",
+      "checkedOn": "2026-12-01",
+      "review": "Publisher page located via web search; independent review pending"
     },
     {
       "id": "authority-7",
@@ -102,6 +114,18 @@
       "review": "Publisher page located; independent review pending"
     },
     {
+      "id": "authority-14",
+      "code": "ID",
+      "place": "Indonesia",
+      "publisher": "Kementerian Kesehatan",
+      "title": "Tetap Waspada Risiko Penularan Flu Burung Pada Manusia",
+      "url": "https://www.kemkes.go.id/id/tetap-waspada-risiko-penularan-flu-burung-pada-manusia",
+      "language": "id",
+      "category": "Human health",
+      "checkedOn": "2026-12-01",
+      "review": "Publisher page located via web search; independent review pending"
+    },
+    {
       "id": "authority-8",
       "code": "JP",
       "place": "Japan",
@@ -112,6 +136,42 @@
       "category": "Human health",
       "checkedOn": "2026-12-01",
       "review": "Publisher page located; independent review pending"
+    },
+    {
+      "id": "authority-15",
+      "code": "MX",
+      "place": "Mexico",
+      "publisher": "Secretaría de Agricultura y Desarrollo Rural",
+      "title": "¿Por qué le da gripe a un ave?",
+      "url": "https://www.gob.mx/agricultura/articulos/por-que-le-da-gripe-a-un-ave",
+      "language": "es",
+      "category": "Animal health",
+      "checkedOn": "2026-12-01",
+      "review": "Publisher page located via web search; independent review pending"
+    },
+    {
+      "id": "authority-16",
+      "code": "NZ",
+      "place": "New Zealand",
+      "publisher": "Ministry for Primary Industries",
+      "title": "Avian influenza, food safety, and human health",
+      "url": "https://www.mpi.govt.nz/biosecurity/pest-and-disease-threats-to-new-zealand/animal-disease-threats-to-new-zealand/h5-bird-flu/avian-influenza-food-safety-and-human-health",
+      "language": "en",
+      "category": "Human health",
+      "checkedOn": "2026-12-01",
+      "review": "Publisher page located via web search; independent review pending"
+    },
+    {
+      "id": "authority-17",
+      "code": "NZ",
+      "place": "New Zealand",
+      "publisher": "Ministry for Primary Industries",
+      "title": "Bird flu: protecting your birds and other pets",
+      "url": "https://www.mpi.govt.nz/biosecurity/pest-and-disease-threats-to-new-zealand/animal-disease-threats-to-new-zealand/h5-bird-flu/protecting-your-birds-and-other-pets",
+      "language": "en",
+      "category": "Animal health",
+      "checkedOn": "2026-12-01",
+      "review": "Publisher page located via web search; independent review pending"
     },
     {
       "id": "authority-9",
@@ -126,24 +186,36 @@
       "review": "Publisher page located; independent review pending"
     },
     {
-      "id": "authority-10",
-      "code": "US",
-      "place": "United States",
-      "publisher": "CDC",
-      "title": "Bird flu",
-      "url": "https://www.cdc.gov/bird-flu/",
-      "language": "en",
-      "category": "Human health",
-      "checkedOn": "2026-12-01",
-      "review": "Publisher page located; independent review pending"
-    },
-    {
       "id": "authority-11",
       "code": "ZA",
       "place": "South Africa",
       "publisher": "National Institute for Communicable Diseases",
       "title": "Avian influenza",
       "url": "https://www.nicd.ac.za/diseases-a-z-index/avian-influenza/",
+      "language": "en",
+      "category": "Human health",
+      "checkedOn": "2026-12-01",
+      "review": "Publisher page located; independent review pending"
+    },
+    {
+      "id": "authority-6",
+      "code": "GB",
+      "place": "United Kingdom",
+      "publisher": "UK Health Security Agency",
+      "title": "Guidance for management of people exposed to avian influenza",
+      "url": "https://www.gov.uk/government/publications/avian-influenza-managing-human-exposures-and-sporadic-cases/guidance-for-the-management-of-people-exposed-to-birds-or-other-animals-infected-with-influenza-ah5",
+      "language": "en",
+      "category": "Professional guidance",
+      "checkedOn": "2026-12-01",
+      "review": "Publisher page located; independent review pending"
+    },
+    {
+      "id": "authority-10",
+      "code": "US",
+      "place": "United States",
+      "publisher": "CDC",
+      "title": "Bird flu",
+      "url": "https://www.cdc.gov/bird-flu/",
       "language": "en",
       "category": "Human health",
       "checkedOn": "2026-12-01",
