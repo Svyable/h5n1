@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "checkedOn": "2026-12-01",
+  "scope": "Selected national and territorial publisher pages, not a comprehensive directory, local emergency dispatch, or surveillance dataset. Search results located on review date; independent clinical review and continuous availability not established.",
+  "fallbacks": [
+    {
+      "title": "WHO country directory",
+      "url": "https://www.who.int/countries/"
+    },
+    {
+      "title": "WHO country office profiles",
+      "url": "https://www.who.int/countries/country-presence/reports/2025/country-offices"
+    },
+    {
+      "title": "WOAH member veterinary delegates",
+      "url": "https://www.woah.org/en/who-we-are/members/"
+    }
+  ],
+  "entries": [
+    {
+      "id": "authority-1",
+      "code": "AU",
+      "place": "Australia",
+      "publisher": "Australian Centre for Disease Control",
+      "title": "Bird flu (avian influenza)",
+      "url": "https://www1.health.gov.au/internet/main/publishing.nsf/Content/health-avian_influenza-index.htm",
+      "language": "en",
+      "category": "Human health",
+      "checkedOn": "2026-12-01",
+      "review": "Publisher page located; independent review pending"
+    },
+    {
+      "id": "authority-2",
+      "code": "BR",
+      "place": "Brazil",
+      "publisher": "Ministério da Saúde",
+      "title": "Influenza aviária",
+      "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/i/influenza-aviaria",
+      "language": "pt",
+      "category": "Human health",
+      "checkedOn": "2026-12-01",
+      "review": "Publisher page located; independent review pending"
+    },
+    {
+      "id": "authority-3",
+      "code": "BR",
+      "place": "Brazil",
+      "publisher": "Ministério da Agricultura e Pecuária",
+      "title": "Influenza aviária",
+      "url": "https://www.gov.br/agricultura/pt-br/assuntos/sanidade-animal-e-vegetal/saude-animal/programas-de-saude-animal/pnsa/influenza-aviaria",
+      "language": "pt",
+      "category": "Animal health",
+      "checkedOn": "2026-12-01",
+      "review": "Publisher page located; independent review pending"
+    },
+    {
+      "id": "authority-4",
+      "code": "CA",
+      "place": "Canada",
+      "publisher": "Public Health Agency of Canada",
+      "title": "Avian influenza A(H5N1)",
+      "url": "https://www.canada.ca/en/public-health/services/diseases/avian-influenza-h5n1.html",
+      "language": "en",
+      "category": "Human health",
+      "checkedOn": "2026-12-01",
+      "review": "Publisher page located; independent review pending"
+    },
+    {
+      "id": "authority-5",
+      "code": "CA",
+      "place": "Canada",
+      "publisher": "Canadian Food Inspection Agency",
+      "title": "Bird flu in Canada",
+      "url": "https://inspection.canada.ca/en/animal-health/terrestrial-animals/diseases/reportable/avian-influenza/avian-influenza-canada",
+      "language": "en",
+      "category": "Animal health",
+      "checkedOn": "2026-12-01",
+      "review": "Publisher page located; independent review pending"
+    },
+    {
+      "id": "authority-6",
+      "code": "GB",
+      "place": "United Kingdom",
+      "publisher": "UK Health Security Agency",
+      "title": "Guidance for management of people exposed to avian influenza",
+      "url": "https://www.gov.uk/government/publications/avian-influenza-managing-human-exposures-and-sporadic-cases/guidance-for-the-management-of-people-exposed-to-birds-or-other-animals-infected-with-influenza-ah5",
+      "language": "en",
+      "category": "Professional guidance",
+      "checkedOn": "2026-12-01",
+      "review": "Publisher page located; independent review pending"
+    },
+    {
+      "id": "authority-7",
+      "code": "HK",
+      "place": "Hong Kong SAR, China",
+      "publisher": "Centre for Health Protection",
+      "title": "Avian influenza",
+      "url": "https://www.chp.gov.hk/en/healthtopics/content/24/48118.html",
+      "language": "en",
+      "category": "Human health",
+      "checkedOn": "2026-12-01",
+      "review": "Publisher page located; independent review pending"
+    },
+    {
+      "id": "authority-8",
+      "code": "JP",
+      "place": "Japan",
+      "publisher": "Ministry of Health, Labour and Welfare",
+      "title": "鳥インフルエンザについて",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000144461.html",
+      "language": "ja",
+      "category": "Human health",
+      "checkedOn": "2026-12-01",
+      "review": "Publisher page located; independent review pending"
+    },
+    {
+      "id": "authority-9",
+      "code": "SG",
+      "place": "Singapore",
+      "publisher": "Communicable Diseases Agency",
+      "title": "Influenza – avian",
+      "url": "https://www.cda.gov.sg/public/diseases/avian-influenza/",
+      "language": "en",
+      "category": "Human health",
+      "checkedOn": "2026-12-01",
+      "review": "Publisher page located; independent review pending"
+    },
+    {
+      "id": "authority-10",
+      "code": "US",
+      "place": "United States",
+      "publisher": "CDC",
+      "title": "Bird flu",
+      "url": "https://www.cdc.gov/bird-flu/",
+      "language": "en",
+      "category": "Human health",
+      "checkedOn": "2026-12-01",
+      "review": "Publisher page located; independent review pending"
+    },
+    {
+      "id": "authority-11",
+      "code": "ZA",
+      "place": "South Africa",
+      "publisher": "National Institute for Communicable Diseases",
+      "title": "Avian influenza",
+      "url": "https://www.nicd.ac.za/diseases-a-z-index/avian-influenza/",
+      "language": "en",
+      "category": "Human health",
+      "checkedOn": "2026-12-01",
+      "review": "Publisher page located; independent review pending"
+    }
+  ]
+}
