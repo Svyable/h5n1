@@ -1,0 +1,62 @@
+[
+  {
+    "code": "en",
+    "name": "English",
+    "direction": "ltr",
+    "official": "Official information",
+    "authorities": "Find health authorities",
+    "returnAtlas": "Return to the Atlas",
+    "download": "Download resource directory",
+    "officialURL": "https://www.who.int/en/news-room/fact-sheets/detail/influenza-%28avian-and-other-zoonotic%29"
+  },
+  {
+    "code": "es",
+    "name": "Español",
+    "direction": "ltr",
+    "official": "Información oficial",
+    "authorities": "Buscar autoridades sanitarias",
+    "returnAtlas": "Volver al Atlas",
+    "download": "Descargar directorio de recursos",
+    "officialURL": "https://www.who.int/es/news-room/fact-sheets/detail/influenza-%28avian-and-other-zoonotic%29"
+  },
+  {
+    "code": "fr",
+    "name": "Français",
+    "direction": "ltr",
+    "official": "Informations officielles",
+    "authorities": "Trouver les autorités sanitaires",
+    "returnAtlas": "Retour à l’Atlas",
+    "download": "Télécharger le répertoire de ressources",
+    "officialURL": "https://www.who.int/fr/news-room/fact-sheets/detail/influenza-%28avian-and-other-zoonotic%29"
+  },
+  {
+    "code": "ar",
+    "name": "العربية",
+    "direction": "rtl",
+    "official": "المعلومات الرسمية",
+    "authorities": "البحث عن السلطات الصحية",
+    "returnAtlas": "العودة إلى الأطلس",
+    "download": "تنزيل دليل الموارد",
+    "officialURL": "https://www.who.int/ar/news-room/fact-sheets/detail/influenza-%28avian-and-other-zoonotic%29"
+  },
+  {
+    "code": "zh",
+    "name": "中文",
+    "direction": "ltr",
+    "official": "官方信息",
+    "authorities": "查找卫生主管部门",
+    "returnAtlas": "返回图集",
+    "download": "下载资源目录",
+    "officialURL": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-%28avian-and-other-zoonotic%29"
+  },
+  {
+    "code": "ru",
+    "name": "Русский",
+    "direction": "ltr",
+    "official": "Официальная информация",
+    "authorities": "Найти органы здравоохранения",
+    "returnAtlas": "Вернуться к атласу",
+    "download": "Скачать каталог ресурсов",
+    "officialURL": "https://www.who.int/ru/news-room/fact-sheets/detail/influenza-%28avian-and-other-zoonotic%29"
+  }
+]
