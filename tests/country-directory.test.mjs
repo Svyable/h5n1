@@ -4,7 +4,8 @@ import {normalizeSearch,matchesAuthority} from "../docs/country-directory.mjs";
 const d=JSON.parse(readFileSync(new URL("../docs/country-directory.json",import.meta.url),"utf8"));
 const p=readFileSync(new URL("../docs/global.html",import.meta.url),"utf8");
 assert.equal(new Set(d.entries.map(e=>e.id)).size,d.entries.length);
-assert.equal(new Set(d.entries.map(e=>e.code)).size,9);
+assert.equal(new Set(d.entries.map(e=>e.code)).size,14);
+assert.equal(d.entries.length,17);
 for(const e of d.entries){assert.ok(/^[A-Z]{2}$/.test(e.code));assert.ok(e.url.startsWith("https://"));assert.ok(p.includes(e.url.replaceAll("&","&amp;")));assert.ok(e.review.includes("pending"))}
 for(const f of d.fallbacks)assert.ok(p.includes(f.url));
 assert.equal(normalizeSearch("Saúde"),"saude");
