@@ -15,4 +15,8 @@ assert.ok(updated["resource-pack.html"].includes("Synthetic &amp; example"));
 assert.ok(validateDirectories({...country,entries:[...country.entries,country.entries[0]]},global,locales).length);
 assert.ok(validateDirectories({...country,entries:[{...extra,url:"http://example.org"}]},global,locales).length);
 assert.ok(validateDirectories(country,global,locales.map(l=>({...l,officialURL:"https://example.org"}))).length);
+const changedGlobal={...global,resources:[...global.resources,{organization:"Synthetic",title:"Example resource",url:"https://example.org/resource"}]};
+const next=generateDirectoryPages(files,country,changedGlobal,locales);
+assert.ok(next["global.html"].includes("Example resource"));
+assert.ok(next["resource-pack.html"].includes("Example resource"));
 console.log("Directory generation checks passed");
