@@ -42,12 +42,22 @@ export function replaceBlock(html,name,body){
  if(start<0||end<start||html.indexOf(open,start+open.length)>=0||html.indexOf(close,end+close.length)>=0)throw Error("Expected exactly one generated block: "+name);
  return html.slice(0,start+open.length)+body+html.slice(end);
 }
+export function globalBlocks(country,global){
+ return {
+ "language-links":global.languages.map(x=>link(x.url,x.name+" ↗",' lang="'+escapeHTML(x.code)+'" dir="'+escapeHTML(x.direction)+'" hreflang="'+escapeHTML(x.code)+'"')).join(""),
+ "region-cards":global.regions.map(x=>"<article><h3>"+escapeHTML(x.name)+"</h3><p>"+link(x.url,"Regional health office ↗")+"</p><p>"+link(x.resourceURL,x.resource+" ↗")+"</p></article>").join(""),
+ "fallback-cards":country.fallbacks.map(x=>"<article><h3>"+link(x.url,x.title+" ↗")+"</h3><p>Use the publisher's international directory to find additional authorities.</p></article>").join(""),
+ "institution-cards":global.resources.map(x=>'<article><p class="eyebrow">'+escapeHTML(x.organization)+"</p><h3>"+link(x.url,x.title+" ↗")+"</h3></article>").join("")
+ };
+}
 export function generateDirectoryPages(files,country,global,locales){
  const errors=validateDirectories(country,global,locales);
  if(errors.length)throw Error(errors.join("; "));
  const stats=country.entries.length+" direct resources · "+new Set(country.entries.map(e=>e.code)).size+" countries and territories · "+locales.length+" navigation languages";
+ let main=replaceBlock(replaceBlock(files["global.html"],"authority-cards",authorityCards(country)),"directory-stats",escapeHTML(stats));
+ for(const [name,body] of Object.entries(globalBlocks(country,global)))main=replaceBlock(main,name,body);
  return {
- "global.html":replaceBlock(replaceBlock(files["global.html"],"authority-cards",authorityCards(country)),"directory-stats",escapeHTML(stats)),
+ "global.html":main,
  "languages.html":replaceBlock(files["languages.html"],"locale-cards",localeCards(locales)),
  "resource-pack.html":replaceBlock(replaceBlock(files["resource-pack.html"],"pack-body",packBody(country,global)),"pack-dates",escapeHTML("Directory snapshot: national entries located by "+country.checkedOn+"; global directory dated "+global.checkedOn+"."))
  };
