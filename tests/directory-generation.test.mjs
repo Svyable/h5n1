@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {escapeHTML,validateDirectories,generateDirectoryPages,replaceBlock} from "../scripts/directory-render.mjs";
+const read=n=>readFileSync(new URL("../docs/"+n,import.meta.url),"utf8");
+const [country,global,locales]=["country-directory.json","global-directory.json","navigation-locales.json"].map(n=>JSON.parse(read(n)));
+const files=Object.fromEntries(["global.html","languages.html","resource-pack.html"].map(n=>[n,read(n)]));
+assert.deepEqual(validateDirectories(country,global,locales),[]);
+assert.deepEqual(generateDirectoryPages(files,country,global,locales),files);
+assert.equal(escapeHTML('<a>&"'),"&lt;a&gt;&amp;&quot;");
+assert.throws(()=>replaceBlock("not marked","missing","value"));
+const extra={...country.entries[0],id:"synthetic-resource",title:"Synthetic & example",url:"https://example.org/resource"};
+const updated=generateDirectoryPages(files,{...country,entries:[...country.entries,extra]},global,locales);
+assert.ok(updated["global.html"].includes("Synthetic &amp; example"));
+assert.ok(updated["resource-pack.html"].includes("Synthetic &amp; example"));
+assert.ok(validateDirectories({...country,entries:[...country.entries,country.entries[0]]},global,locales).length);
+assert.ok(validateDirectories({...country,entries:[{...extra,url:"http://example.org"}]},global,locales).length);
+assert.ok(validateDirectories(country,global,locales.map(l=>({...l,officialURL:"https://example.org"}))).length);
+console.log("Directory generation checks passed");
