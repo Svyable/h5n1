@@ -1,5 +1,6 @@
 // Outbreak Atlas: reusable orthographic geography, no disease-specific inputs.
 import {validateBasemap,basemapPath} from './basemap.mjs';
+import {createAssetLoader,defaults} from './display-runtime.mjs';
 const rad=Math.PI/180;
 export const regionCenters=Object.freeze({"North America":[-100,45],"South America":[-60,-15],"Europe":[20,52],"Africa":[20,4],"Asia":[100,40],"Oceania":[140,-25]});
 export function project(lon,lat,centerLon,centerLat){
@@ -12,10 +13,10 @@ export function decodeArcs(topology){
  return topology.arcs.map(arc=>{let x=0,y=0;return arc.map(([dx,dy])=>{x+=dx;y+=dy;return [x*scale[0]+translate[0],y*scale[1]+translate[1]]})});
 }
 export function normalizeView(lon,lat){return [((lon+180)%360+360)%360-180,Math.max(-85,Math.min(85,lat))]}
-export function mountGlobe({canvas,status,fallback,selectRegion}){
+export function mountGlobe({canvas,status,fallback,selectRegion,onStatus=()=>{}}){
  const ctx=canvas.getContext("2d");let lon=10,lat=20,arcs=null,states={},selected="",drag=null,points=[];
  const center=[320,220],radius=185;
- let scheduled=false;
+ let scheduled=false,display={...defaults};
  function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;draw()})}
  function screen(p){return [center[0]+radius*p.x,center[1]-radius*p.y]}
  function path(coords){ctx.beginPath();let drawing=false;for(const [a,b] of coords){const p=project(a,b,lon,lat);if(!p.visible){drawing=false;continue}const [x,y]=screen(p);if(drawing)ctx.lineTo(x,y);else ctx.moveTo(x,y);drawing=true}ctx.stroke()}
@@ -26,12 +27,12 @@ export function mountGlobe({canvas,status,fallback,selectRegion}){
   const grad=ctx.createRadialGradient(250,145,15,320,220,radius);grad.addColorStop(0,"#1f5265");grad.addColorStop(1,"#091b29");
   ctx.beginPath();ctx.arc(...center,radius,0,2*Math.PI);ctx.fillStyle=grad;ctx.fill();ctx.clip();
   ctx.lineWidth=.65;ctx.strokeStyle="#456b7d";
-  for(let mer=-180;mer<180;mer+=30)path(Array.from({length:91},(_,i)=>[mer,i*2-90]));
-  for(let par=-60;par<=60;par+=30)path(Array.from({length:181},(_,i)=>[i*2-180,par]));
+  if(display.grid)for(let mer=-180;mer<180;mer+=30)path(Array.from({length:91},(_,i)=>[mer,i*2-90]));
+  if(display.grid)for(let par=-60;par<=60;par+=30)path(Array.from({length:181},(_,i)=>[i*2-180,par]));
   ctx.strokeStyle="#8ebcb8";ctx.lineWidth=1.1;for(const arc of arcs)path(arc);
   ctx.restore();ctx.beginPath();ctx.arc(...center,radius,0,2*Math.PI);ctx.strokeStyle="#79aebc";ctx.stroke();
   points=[];ctx.font="12px system-ui";ctx.textAlign="center";
-  for(const [name,[a,b]] of Object.entries(regionCenters)){const p=project(a,b,lon,lat);if(p.z<.07)continue;const [x,y]=screen(p),state=states[name]||"unknown",color=state==="reported"?"#ffc47c":state==="context"?"#78e3da":"#9ab1bc";points.push({name,x,y});ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=selected===name?"#ffffff":"#07121c";ctx.lineWidth=selected===name?3:1.5;ctx.stroke();ctx.strokeStyle="#07121c";ctx.lineWidth=3;ctx.strokeText(name,x,y-13);ctx.fillStyle="#eaf5fa";ctx.fillText(name,x,y-13)}
+  if(display.markers)for(const [name,[a,b]] of Object.entries(regionCenters)){const p=project(a,b,lon,lat);if(p.z<.07)continue;const [x,y]=screen(p),state=states[name]||"unknown",color=state==="reported"?"#ffc47c":state==="context"?"#78e3da":"#9ab1bc";points.push({name,x,y});ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=selected===name?"#ffffff":"#07121c";ctx.lineWidth=selected===name?3:1.5;ctx.stroke();ctx.strokeStyle="#07121c";ctx.lineWidth=3;if(display.labels){ctx.strokeText(name,x,y-13);ctx.fillStyle="#eaf5fa";ctx.fillText(name,x,y-13)}}
   ctx.fillStyle="#a6bdca";ctx.font="11px system-ui";ctx.fillText("Natural Earth coastline · regional reporting markers, not outbreak sites",320,445);
  }
  function view(a,b){[lon,lat]=normalizeView(a,b);schedule()}
@@ -41,7 +42,12 @@ export function mountGlobe({canvas,status,fallback,selectRegion}){
  canvas.addEventListener("pointerup",e=>{if(!drag)return;if(!drag.moved){const [x,y]=pos(e),p=points.find(p=>Math.hypot(p.x-x,p.y-y)<14);if(p)selectRegion(p.name)}drag=null});
  canvas.addEventListener("pointercancel",()=>{drag=null});canvas.addEventListener("lostpointercapture",()=>{drag=null});
  canvas.addEventListener("keydown",e=>{const offsets={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,15],ArrowDown:[0,-15]};if(offsets[e.key]){e.preventDefault();view(lon+offsets[e.key][0],lat+offsets[e.key][1])}});
- if(ctx)fetch(basemapPath,{signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw Error("Basemap HTTP "+r.status);return r.json()}).then(t=>{if(!validateBasemap(t))throw Error("Invalid geographic topology");arcs=decodeArcs(t);if(!arcs.length)throw Error("Empty basemap");canvas.hidden=false;fallback.hidden=true;status.textContent="Geographic coastlines loaded · drag or use arrow keys to orbit. Markers represent broad regions.";draw()}).catch(()=>{status.textContent="Geographic basemap unavailable · schematic fallback shown.";canvas.hidden=true;fallback.hidden=false});
- else status.textContent="Canvas unavailable · schematic fallback shown.";
- return {update(next,region){states=next;selected=region;schedule()},focus(region){if(regionCenters[region])view(...regionCenters[region])},reset(){view(10,20)},rotate(delta){view(lon+delta,lat)}};
+ const loader=createAssetLoader({
+ load:async signal=>{const timeout=setTimeout(()=>controller.abort(),12000);const controller=new AbortController();const abort=()=>controller.abort();signal.addEventListener("abort",abort,{once:true});try{const r=await fetch(basemapPath,{signal:controller.signal});if(!r.ok)throw Error("Basemap unavailable");return await r.json()}finally{clearTimeout(timeout);signal.removeEventListener("abort",abort)}},
+ validate:validateBasemap,
+ onState:s=>{onStatus(s.status);if(s.status==="ready"){arcs=decodeArcs(s.value);canvas.hidden=false;fallback.hidden=true;status.textContent="Geographic coastlines loaded · drag or use arrow keys to orbit. Markers represent broad regions.";schedule()}else{arcs=null;points=[];canvas.hidden=true;fallback.hidden=false;status.textContent=s.status==="loading"?"Loading geographic basemap · schematic view available.":"Geographic basemap unavailable · schematic fallback shown."}}
+ });
+ if(ctx)loader.start();else{status.textContent="Canvas unavailable · schematic fallback shown.";onStatus("fallback")}
+
+ return {retry(){if(ctx)return loader.start();onStatus("fallback")},setDisplay(next){display={...defaults,...next};schedule()},update(next,region){states=next;selected=region;schedule()},focus(region){if(regionCenters[region])view(...regionCenters[region])},reset(){view(10,20)},rotate(delta){view(lon+delta,lat)}};
 }
