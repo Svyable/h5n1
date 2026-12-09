@@ -4,3 +4,5 @@
 .display-controls{display:flex;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;padding:10px;margin:12px 0;min-width:0}.display-controls label{display:flex;align-items:center;gap:5px;min-height:36px}.display-controls legend{font-size:13px;color:var(--muted)}.diagnostics{border:1px solid var(--line);border-radius:8px;padding:10px;margin:10px 0}.diagnostics dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}.diagnostics dd{margin:0;overflow-wrap:anywhere}.diagnostics dt{color:var(--muted)}.hide-region-labels #nodes text{display:none}.hide-region-markers #nodes{display:none}#retry-basemap[hidden]{display:none} @media(max-width:480px){.diagnostics dl{grid-template-columns:1fr}.display-controls label{min-height:44px}}
 
 .hide-grid .schematic-grid{display:none}
+
+button:disabled,select:disabled,input:disabled{cursor:not-allowed;opacity:.5}
