@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {createAssetLoader,readDisplay,writeDisplay,displayPreset} from "../docs/display-runtime.mjs";
+const jobs=[],states=[];
+const loader=createAssetLoader({load:signal=>new Promise((resolve,reject)=>jobs.push({resolve,reject,signal})),validate:v=>v==="valid",onState:s=>states.push(s.status)});
+const a=loader.start(),b=loader.start();assert.ok(jobs[0].signal.aborted);jobs[1].resolve("valid");await b;jobs[0].resolve("invalid");await a;assert.equal(loader.getState().status,"ready");
+const c=loader.start();jobs[2].resolve("invalid");await c;assert.equal(loader.getState().status,"fallback");
+const d=loader.start();jobs[3].resolve("valid");await d;assert.equal(loader.getState().status,"ready");
+const e=loader.start();loader.cancel();jobs[4].resolve("valid");await e;assert.equal(loader.getState().status,"idle");
+assert.deepEqual(states,["loading","loading","ready","loading","fallback","loading","ready","loading","idle"]);
+assert.deepEqual(readDisplay(new URLSearchParams("grid=0&labels=garbage")), {grid:false,labels:true,markers:true});
+assert.deepEqual(readDisplay(writeDisplay(new URLSearchParams("clock=history"),displayPreset("clean"))),displayPreset("clean"));
+assert.deepEqual(displayPreset("standard"),{grid:true,labels:true,markers:true});
+console.log("Display lifecycle tests passed");
