@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import {sanitizeCamera,readCamera,readQuality,writeCamera,pixelRatio,defaultCamera} from "../docs/camera.mjs";
+assert.deepEqual(sanitizeCamera(190,100),{lon:-170,lat:85});
+assert.deepEqual(sanitizeCamera(NaN,0),defaultCamera);
+assert.equal(readCamera(new URLSearchParams()),null);
+assert.equal(readCamera(new URLSearchParams("lon=&lat=3")),null);
+assert.deepEqual(readCamera(new URLSearchParams("lon=NaN&lat=3")),defaultCamera);
+const p=writeCamera(new URLSearchParams("clock=history"),{lon:35.24,lat:-24.8},"high");
+assert.deepEqual(readCamera(p),{lon:35.24,lat:-24.8});
+assert.equal(readQuality(p),"high");
+assert.equal(p.get("clock"),"history");
+assert.equal(readQuality(new URLSearchParams("quality=invalid")),"auto");
+assert.equal(pixelRatio("low",3),1);
+assert.equal(pixelRatio("auto",3),2);
+assert.equal(pixelRatio("high",1),2);
+assert.equal(pixelRatio("high",4),3);
+assert.equal(pixelRatio("auto",NaN),1);
+console.log("Camera state and pixel budget checks passed");
