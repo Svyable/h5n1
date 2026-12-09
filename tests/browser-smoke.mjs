@@ -15,12 +15,14 @@ try{
  await page.locator("#evidence-ribbon button").first().click();
  assert.match(await page.locator("#selected-date").innerText(),/\d{4}/);
  const date=await page.locator("#selected-date").innerText();
+ await page.click("#orbit-right");await page.selectOption("#render-quality","high");
  await page.click("#share");
- const url=await page.locator("#share-url").inputValue();
+ const url=await page.locator("#share-url").inputValue();assert.equal(new URL(url).searchParams.get("lon"),"40");assert.equal(new URL(url).searchParams.get("quality"),"high");
  await page.goto(url);
  await page.locator("#selected-date").filter({hasText:date}).waitFor();
  assert.equal(await page.locator("#selected-date").innerText(),date);
  assert.equal(await page.locator("#display-grid").isChecked(),false);
+ assert.equal(await page.locator("#render-quality").inputValue(),"high");await page.locator(".diagnostics summary").click();assert.match(await page.locator("#diag-camera").innerText(),/40\.00/);await page.locator(".diagnostics summary").click();
  assert.ok(await page.locator("#clinical-library article").count()>0);
  await page.fill("#clinical-search","impossible string");assert.equal(await page.locator("#clinical-library article").count(),0);
  await page.fill("#clinical-search","");assert.ok(await page.locator("#clinical-library article").count()>0);
