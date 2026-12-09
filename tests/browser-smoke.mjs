@@ -40,6 +40,7 @@ try{
  await page.unroute("**/assets/land-110m.json");
  await page.route("**/assets/land-110m.json",route=>route.fulfill({contentType:"application/json",body:JSON.stringify({type:"Topology",transform:{scale:[1,1],translate:[0,0]},arcs:[[[0,0],[10,0],[0,10]]]})}));
  await page.click("#retry-basemap");await page.locator("#orbit").waitFor({state:"visible"});
+ await page.locator(".diagnostics summary").click();
  assert.equal(await page.locator("#diag-map").innerText(),"Local geographic asset ready");
  assert.deepEqual(errors,[]);
  await page.goto(new URL("global.html",base).href);
@@ -47,5 +48,22 @@ try{
  await page.fill("#authority-query","Brazil");assert.ok(await page.locator(".authority:visible").count()>0);
  await page.fill("#authority-query","zzzz-no-match");assert.equal(await page.locator(".authority:visible").count(),0);
  await page.click("#authority-reset");assert.ok(await page.locator(".authority:visible").count()>0);
+ assert.deepEqual(errors,[]);
+ // Snapshot failure must be honest and leave independent public guidance reachable.
+ const degraded=await browser.newPage({javaScriptEnabled:true});
+ await degraded.route("**/snapshot.json",route=>route.abort());
+ await degraded.goto(base);
+ await degraded.locator("#reports").filter({hasText:"Evidence unavailable"}).waitFor();
+ await degraded.locator(".diagnostics summary").click();
+ assert.equal(await degraded.locator("#diag-snapshot").innerText(),"Unavailable or invalid");
+ assert.equal(await degraded.locator("#diag-map").innerText(),"Not started");
+ await degraded.locator('nav a[href="./global.html"]').click();
+ await degraded.locator("#authority-list").waitFor();
+ await degraded.close();
+ const nojs=await browser.newPage({javaScriptEnabled:false});
+ await nojs.goto(new URL("global.html",base).href);
+ assert.ok(await nojs.locator(".authority:visible").count()>0);
+ assert.equal(await nojs.locator("#authority-controls").isVisible(),false);
+ await nojs.close();
  console.log("Browser smoke checks passed");
 }finally{await browser.close()}
