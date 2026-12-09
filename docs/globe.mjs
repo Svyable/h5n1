@@ -43,7 +43,7 @@ export function mountGlobe({canvas,status,fallback,selectRegion,onStatus=()=>{}}
  canvas.addEventListener("pointercancel",()=>{drag=null});canvas.addEventListener("lostpointercapture",()=>{drag=null});
  canvas.addEventListener("keydown",e=>{const offsets={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,15],ArrowDown:[0,-15]};if(offsets[e.key]){e.preventDefault();view(lon+offsets[e.key][0],lat+offsets[e.key][1])}});
  const loader=createAssetLoader({
- load:async signal=>{const timeout=setTimeout(()=>controller.abort(),12000);const controller=new AbortController();const abort=()=>controller.abort();signal.addEventListener("abort",abort,{once:true});try{const r=await fetch(basemapPath,{signal:controller.signal});if(!r.ok)throw Error("Basemap unavailable");return await r.json()}finally{clearTimeout(timeout);signal.removeEventListener("abort",abort)}},
+ load:async signal=>{const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);const abort=()=>controller.abort();signal.addEventListener("abort",abort,{once:true});try{const r=await fetch(basemapPath,{signal:controller.signal});if(!r.ok)throw Error("Basemap unavailable");return await r.json()}finally{clearTimeout(timeout);signal.removeEventListener("abort",abort)}},
  validate:validateBasemap,
  onState:s=>{onStatus(s.status);if(s.status==="ready"){arcs=decodeArcs(s.value);canvas.hidden=false;fallback.hidden=true;status.textContent="Geographic coastlines loaded · drag or use arrow keys to orbit. Markers represent broad regions.";schedule()}else{arcs=null;points=[];canvas.hidden=true;fallback.hidden=false;status.textContent=s.status==="loading"?"Loading geographic basemap · schematic view available.":"Geographic basemap unavailable · schematic fallback shown."}}
  });
