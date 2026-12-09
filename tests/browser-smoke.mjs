@@ -10,6 +10,7 @@ try{
  await page.goto(base);
  await page.locator("#selected-date").filter({hasText:/\d{4}/}).waitFor();
  await page.locator("#orbit").waitFor({state:"visible"});
+ await page.click("#display-clean");assert.equal(await page.locator("#display-grid").isChecked(),false);assert.equal(await page.locator("#display-labels").isChecked(),false);
  await page.selectOption("#clock","history");
  await page.locator("#evidence-ribbon button").first().click();
  assert.match(await page.locator("#selected-date").innerText(),/\d{4}/);
@@ -19,6 +20,7 @@ try{
  await page.goto(url);
  await page.locator("#selected-date").filter({hasText:date}).waitFor();
  assert.equal(await page.locator("#selected-date").innerText(),date);
+ assert.equal(await page.locator("#display-grid").isChecked(),false);
  assert.ok(await page.locator("#clinical-library article").count()>0);
  await page.fill("#clinical-search","impossible string");assert.equal(await page.locator("#clinical-library article").count(),0);
  await page.fill("#clinical-search","");assert.ok(await page.locator("#clinical-library article").count()>0);
@@ -35,5 +37,15 @@ try{
  await page.reload();
  await page.locator("#basemap-status").filter({hasText:"unavailable"}).waitFor();
  await page.locator("#schematic").waitFor({state:"visible"});
+ await page.unroute("**/assets/land-110m.json");
+ await page.route("**/assets/land-110m.json",route=>route.fulfill({contentType:"application/json",body:JSON.stringify({type:"Topology",transform:{scale:[1,1],translate:[0,0]},arcs:[[[0,0],[10,0],[0,10]]]})}));
+ await page.click("#retry-basemap");await page.locator("#orbit").waitFor({state:"visible"});
+ assert.equal(await page.locator("#diag-map").innerText(),"Local geographic asset ready");
+ assert.deepEqual(errors,[]);
+ await page.goto(new URL("global.html",base).href);
+ await page.locator("#authority-controls").waitFor({state:"visible"});
+ await page.fill("#authority-query","Brazil");assert.ok(await page.locator(".authority:visible").count()>0);
+ await page.fill("#authority-query","zzzz-no-match");assert.equal(await page.locator(".authority:visible").count(),0);
+ await page.click("#authority-reset");assert.ok(await page.locator(".authority:visible").count()>0);
  console.log("Browser smoke checks passed");
 }finally{await browser.close()}
