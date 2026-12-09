@@ -1,12 +1,13 @@
 
 import {timeBounds,dayNumber,isoDay,selectRecords,selectMetrics,regionalState,nextEvidencePeriod} from "./timefield.mjs";
 import {mountGlobe} from "./globe.mjs";
+import {readDisplay,writeDisplay,displayPreset} from "./display-runtime.mjs";
 import {hostCatalog,displayIdentity} from "./presentation.mjs";
 import {readView,encodeView,evidenceCSV} from "./view-state.mjs";
 import {validateSnapshot,coverageBins,sourceCoverage,sourceAudit,searchResources} from "./ledger.mjs";
 let data;
 try{const response=await fetch("./snapshot.json",{signal:AbortSignal.timeout(15000)});if(!response.ok)throw Error("Snapshot request failed");data=await response.json();const errors=validateSnapshot(data);if(errors.length)throw Error(errors.join("; "))}
-catch(e){document.getElementById("reports").textContent="Evidence unavailable. The snapshot failed to load or validate. No disease status can be inferred.";document.getElementById("basemap-status").textContent="Snapshot unavailable; geographic evidence not loaded.";throw e}
+catch(e){document.getElementById("reports").textContent="Evidence unavailable. The snapshot failed to load or validate. No disease status can be inferred.";document.getElementById("basemap-status").textContent="Snapshot unavailable; geographic evidence not loaded.";document.getElementById("diag-snapshot").textContent="Unavailable or invalid";throw e}
 const regions=[["North America",190,166],["South America",241,277],["Europe",337,156],["Africa",345,239],["Asia",415,165],["Oceania",453,293]];
 const catalog=hostCatalog(data),hosts=["All hosts",...catalog.map(h=>h.name)];
 const identity=displayIdentity(data);document.title=identity.name+" · Outbreak Atlas";
@@ -26,7 +27,14 @@ for(const [id,s] of Object.entries(data.sources)){const a=el("div");a.append(lin
 const descriptions=Object.fromEntries(catalog.map(h=>[h.name,h.description]));
 for(const host of hosts.slice(1)){const a=el("article",undefined,"host"),b=el("button",host);b.addEventListener("click",()=>{$("host").value=host;render();$("globe-title").scrollIntoView({block:"start"})});a.append(b,el("p",descriptions[host]));$("hosts").append(a)}
 const ns="http://www.w3.org/2000/svg";for(const [name,x,y] of regions){const g=document.createElementNS(ns,"g");g.classList.add("region");g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label","Filter "+name);g.dataset.region=name;const c=document.createElementNS(ns,"circle");c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r",8);const t=document.createElementNS(ns,"text");t.setAttribute("x",x);t.setAttribute("y",y-14);t.setAttribute("text-anchor","middle");t.textContent=name;g.append(c,t);const select=()=>{$("region").value=name;render()};g.addEventListener("click",select);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select()}});$("nodes").append(g)}
-const globe=mountGlobe({canvas:$("orbit"),status:$("basemap-status"),fallback:$("schematic"),selectRegion:name=>{$("region").value=name;render()}});
+$("diag-snapshot").textContent="Validated metadata · "+data.asOf+" · not independently reviewed";
+let display=readDisplay(new URLSearchParams(location.search));
+const globe=mountGlobe({canvas:$("orbit"),status:$("basemap-status"),fallback:$("schematic"),selectRegion:name=>{$("region").value=name;render()},onStatus:state=>{$("diag-map").textContent=state==="ready"?"Local geographic asset ready":state==="loading"?"Loading local asset":"Schematic fallback";$("retry-basemap").hidden=state!=="fallback"}});
+function applyDisplay(){for(const key of ["grid","labels","markers"]){document.getElementById("display-"+key).checked=display[key]}globe.setDisplay(display);$("schematic").classList.toggle("hide-region-labels",!display.labels);$("schematic").classList.toggle("hide-region-markers",!display.markers);$("share-url").hidden=true}
+for(const key of ["grid","labels","markers"]){document.getElementById("display-"+key).addEventListener("change",e=>{display={...display,[key]:e.target.checked};applyDisplay()})}
+$("display-clean").addEventListener("click",()=>{display=displayPreset("clean");applyDisplay()});
+$("display-default").addEventListener("click",()=>{display=displayPreset("standard");applyDisplay()});
+$("retry-basemap").addEventListener("click",()=>globe.retry());applyDisplay();
 $("orbit-left").addEventListener("click",()=>globe.rotate(-30));$("orbit-right").addEventListener("click",()=>globe.rotate(30));$("orbit-reset").addEventListener("click",()=>globe.reset());
 let timer=null;
 function stop(){if(timer!==null)clearInterval(timer);timer=null;$("play").textContent="Play"}
@@ -68,4 +76,4 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
 $("export-view").addEventListener("click",()=>{if(!selectedRecords.length)return;const blob=new Blob([evidenceCSV(selectedRecords,data.sources,$("clock").value)],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="outbreak-atlas-"+clockLabel(+$("scrubber").value)+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 const params=new URLSearchParams(location.search);
 if(params.has("clock")){const v=readView(params,{clocks:["history","reports"],hosts,regions:regionOptions,bounds:c=>timeBounds(data,c),defaults:{clock:"reports",host:"All hosts",region:"All regions"}});$("clock").value=v.clock;configure();$("scrubber").value=v.value;$("mode").value=v.mode;$("host").value=v.host;$("region").value=v.region;$("undated").checked=v.includeUndated;globe.focus(v.region);render()}
-$("share").addEventListener("click",()=>{const url=new URL(location.href);url.search=encodeView({clock:$("clock").value,value:+$("scrubber").value,mode:$("mode").value,host:$("host").value,region:$("region").value,includeUndated:$("undated").checked}).toString();const input=$("share-url");input.value=url.href;input.hidden=false;input.focus();input.select()});
+$("share").addEventListener("click",()=>{const url=new URL(location.href);url.search=writeDisplay(encodeView({clock:$("clock").value,value:+$("scrubber").value,mode:$("mode").value,host:$("host").value,region:$("region").value,includeUndated:$("undated").checked}),display).toString();const input=$("share-url");input.value=url.href;input.hidden=false;input.focus();input.select()});
