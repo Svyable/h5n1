@@ -24,3 +24,10 @@ jobs:
           trap 'kill "$pid" || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           node tests/browser-smoke.mjs
+          node tests/browser-performance.mjs
+      - name: Upload performance measurements
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-browser-performance
+          path: artifacts/browser-performance.json
+          if-no-files-found: error
