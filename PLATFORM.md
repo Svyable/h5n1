@@ -41,3 +41,6 @@ The new [Global Access page](docs/global.html) links all six WHO administrative 
 
 ## v0.10 global access and offline directory
 Added six official publisher links for Chile, France, Indonesia, Mexico and New Zealand; 17 direct resources now span 14 countries/territories. Added a no-script multilingual navigation page and a self-contained printable HTML directory with source URLs. Only navigation labels are draft translations; medical content remains at original publishers. The resource pack saves links, not external medical documents, and needs connectivity to open those links. Existing sources were not all rechecked; new publisher pages were located via web search on 2026-12-01. Native-speaker review, clinical review, link uptime, hosted browser and Pages verification remain pending. No deployment requested.
+
+## Resilient presentation runtime
+See [issue #1](https://github.com/Svyable/h5n1/issues/1). Geographic asset lifecycle is separate from curated snapshot data, with abortable and generation-guarded retries. Display controls are serialized separately from evidence selection, and the same controls apply to the fallback. The existing text-first resource directory remains independent of map assets. No upstream surveillance integrations are adopted.
