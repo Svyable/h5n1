@@ -30,7 +30,7 @@ const ns="http://www.w3.org/2000/svg";for(const [name,x,y] of regions){const g=d
 $("diag-snapshot").textContent="Validated metadata · "+data.asOf+" · not independently reviewed";
 let display=readDisplay(new URLSearchParams(location.search));
 const globe=mountGlobe({canvas:$("orbit"),status:$("basemap-status"),fallback:$("schematic"),selectRegion:name=>{$("region").value=name;render()},onStatus:state=>{$("diag-map").textContent=state==="ready"?"Local geographic asset ready":state==="loading"?"Loading local asset":"Schematic fallback";$("retry-basemap").hidden=state!=="fallback"}});
-function applyDisplay(){for(const key of ["grid","labels","markers"]){document.getElementById("display-"+key).checked=display[key]}globe.setDisplay(display);$("schematic").classList.toggle("hide-region-labels",!display.labels);$("schematic").classList.toggle("hide-region-markers",!display.markers);$("share-url").hidden=true}
+function applyDisplay(){for(const key of ["grid","labels","markers"]){document.getElementById("display-"+key).checked=display[key]}globe.setDisplay(display);$("schematic").classList.toggle("hide-grid",!display.grid);$("schematic").classList.toggle("hide-region-labels",!display.labels);$("schematic").classList.toggle("hide-region-markers",!display.markers);$("share-url").hidden=true}
 for(const key of ["grid","labels","markers"]){document.getElementById("display-"+key).addEventListener("change",e=>{display={...display,[key]:e.target.checked};applyDisplay()})}
 $("display-clean").addEventListener("click",()=>{display=displayPreset("clean");applyDisplay()});
 $("display-default").addEventListener("click",()=>{display=displayPreset("standard");applyDisplay()});
