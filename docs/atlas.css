@@ -6,3 +6,5 @@
 .hide-grid .schematic-grid{display:none}
 
 button:disabled,select:disabled,input:disabled{cursor:not-allowed;opacity:.5}
+
+.record-provenance{margin-top:12px;border-top:1px solid var(--line);padding-top:9px;font-size:13px}.record-provenance summary{cursor:pointer;color:var(--accent)}.record-provenance dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:5px 12px}.record-provenance dt{color:var(--muted)}.record-provenance dd{margin:0;overflow-wrap:anywhere}#diag-digest{overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:11px}#snapshot-warning[hidden]{display:none}
