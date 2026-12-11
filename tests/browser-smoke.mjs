@@ -18,11 +18,14 @@ try{
  await page.click("#orbit-right");await page.selectOption("#render-quality","high");
  await page.click("#share");
  const url=await page.locator("#share-url").inputValue();assert.match(new URL(url).searchParams.get("snapshot"),/^[0-9a-f]{64}$/);assert.equal(new URL(url).searchParams.get("lon"),"40");assert.equal(new URL(url).searchParams.get("quality"),"high");
+ // Share links serialize the destination even during an animated orbit.
  await page.goto(url);
  await page.locator("#selected-date").filter({hasText:date}).waitFor();
  assert.equal(await page.locator("#selected-date").innerText(),date);
  assert.equal(await page.locator("#display-grid").isChecked(),false);
  assert.equal(await page.locator("#render-quality").inputValue(),"high");await page.locator(".diagnostics summary").click();assert.match(await page.locator("#diag-camera").innerText(),/40\.00/);await page.locator(".diagnostics summary").click();
+ // Reduced-motion orbit snaps to its destination and retains share semantics.
+ await page.emulateMedia({reducedMotion:"reduce"});await page.click("#orbit-left");await page.click("#share");assert.equal(new URL(await page.locator("#share-url").inputValue()).searchParams.get("lon"),"10");await page.emulateMedia({reducedMotion:"no-preference"});
  assert.ok(await page.locator("#clinical-library article").count()>0);
  await page.fill("#clinical-search","impossible string");assert.equal(await page.locator("#clinical-library article").count(),0);
  await page.fill("#clinical-search","");assert.ok(await page.locator("#clinical-library article").count()>0);

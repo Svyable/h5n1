@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {sanitizeCamera,readCamera,readQuality,writeCamera,pixelRatio,defaultCamera} from "../docs/camera.mjs";
+import {sanitizeCamera,readCamera,readQuality,writeCamera,pixelRatio,defaultCamera,interpolateCamera} from "../docs/camera.mjs";
 assert.deepEqual(sanitizeCamera(190,100),{lon:-170,lat:85});
 assert.deepEqual(sanitizeCamera(NaN,0),defaultCamera);
 assert.equal(readCamera(new URLSearchParams()),null);
@@ -16,3 +16,12 @@ assert.equal(pixelRatio("high",1),2);
 assert.equal(pixelRatio("high",4),3);
 assert.equal(pixelRatio("auto",NaN),1);
 console.log("Camera state and pixel budget checks passed");
+
+const east={lon:170,lat:10},west={lon:-170,lat:30};
+assert.deepEqual(interpolateCamera(east,west,0),east);
+assert.deepEqual(interpolateCamera(east,west,1),west);
+assert.deepEqual(interpolateCamera(east,west,.5),{lon:-180,lat:20});
+assert.deepEqual(interpolateCamera(west,east,.5),{lon:-180,lat:20});
+assert.deepEqual(interpolateCamera(east,west,-1),east);
+assert.deepEqual(interpolateCamera(east,west,2),west);
+assert.deepEqual(interpolateCamera({lon:0,lat:0},{lon:32,lat:32},.25),{lon:5,lat:5});

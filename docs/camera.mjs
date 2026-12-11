@@ -17,3 +17,12 @@ export function pixelRatio(quality,dpr=1){
  const n=Number.isFinite(dpr)&&dpr>0?dpr:1;
  return quality==="low"?1:quality==="high"?Math.min(3,Math.max(2,n)):Math.min(2,Math.max(1,n));
 }
+
+// Shortest longitudinal path, eased in/out. Exact destination at completion.
+export function interpolateCamera(from,to,progress){
+ const a=sanitizeCamera(from.lon,from.lat),b=sanitizeCamera(to.lon,to.lat);
+ const t=Number.isFinite(progress)?Math.max(0,Math.min(1,progress)):1;
+ if(t===0)return a;if(t===1)return b;
+ const delta=((b.lon-a.lon+540)%360)-180,e=t*t*(3-2*t);
+ return sanitizeCamera(a.lon+delta*e,a.lat+(b.lat-a.lat)*e);
+}
