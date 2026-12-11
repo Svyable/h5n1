@@ -7,7 +7,7 @@ const root=new URL("../docs/",import.meta.url),strict=process.argv.includes("--r
 const read=name=>readFileSync(new URL(name,root),"utf8");
 const failures=[];
 function check(name,fn){try{fn();console.log("PASS "+name)}catch(e){failures.push(name+": "+e.message);console.error("FAIL "+name+": "+e.message)}}
-const required=["index.html","app.mjs","atlas.css","snapshot.json","globe.mjs","basemap.mjs","display-runtime.mjs","camera.mjs","timefield.mjs","ledger.mjs","view-state.mjs","presentation.mjs","global.html","global.css","global-directory.json","country-directory.json","country-directory.mjs","navigation-locales.json","languages.html","resource-pack.html"];
+const required=["index.html","app.mjs","atlas.css","snapshot.json","globe.mjs","basemap.mjs","display-runtime.mjs","camera.mjs","timefield.mjs","ledger.mjs","evidence-receipt.mjs","view-state.mjs","presentation.mjs","global.html","global.css","global-directory.json","country-directory.json","country-directory.mjs","navigation-locales.json","languages.html","resource-pack.html"];
 for(const name of required)check("File "+name,()=>{if(!existsSync(new URL(name,root)))throw Error("missing")});
 check("Snapshot metadata",()=>{const errors=validateSnapshot(JSON.parse(read("snapshot.json")));if(errors.length)throw Error(errors.join("; "))});
 check("Interface DOM references",()=>{const ids=[...read("index.html").matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);if(new Set(ids).size!==ids.length)throw Error("duplicate DOM IDs");for(const m of read("app.mjs").matchAll(/\$\("([^"]+)"\)/g))if(!ids.includes(m[1]))throw Error("missing ID "+m[1])});

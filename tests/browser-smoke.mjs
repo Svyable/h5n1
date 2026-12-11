@@ -17,7 +17,7 @@ try{
  const date=await page.locator("#selected-date").innerText();
  await page.click("#orbit-right");await page.selectOption("#render-quality","high");
  await page.click("#share");
- const url=await page.locator("#share-url").inputValue();assert.equal(new URL(url).searchParams.get("lon"),"40");assert.equal(new URL(url).searchParams.get("quality"),"high");
+ const url=await page.locator("#share-url").inputValue();assert.match(new URL(url).searchParams.get("snapshot"),/^[0-9a-f]{64}$/);assert.equal(new URL(url).searchParams.get("lon"),"40");assert.equal(new URL(url).searchParams.get("quality"),"high");
  // Share links serialize the destination even during an animated orbit.
  await page.goto(url);
  await page.locator("#selected-date").filter({hasText:date}).waitFor();
@@ -32,6 +32,9 @@ try{
  assert.equal(await page.locator("#source-audit .audit-cell").count(),4);
  await page.selectOption("#clock","history");await page.locator("#evidence-ribbon button").first().click();
  await page.click("#next-record");assert.equal(await page.locator("#selected-date").innerText(),"2003");
+ await page.locator(".record-provenance summary").first().click();assert.match(await page.locator(".record-provenance").first().innerText(),/Independent scientific review not established/);
+ const receiptDownload=page.waitForEvent("download");await page.click("#export-receipt");assert.match((await receiptDownload).suggestedFilename(),/\.json$/);
+ const mismatch=new URL(page.url());mismatch.searchParams.set("snapshot","0".repeat(64));await page.goto(mismatch.href);await page.locator("#snapshot-warning").filter({hasText:"different snapshot"}).waitFor();
  const download=page.waitForEvent("download");await page.click("#export-view");assert.match((await download).suggestedFilename(),/\.csv$/);
  await page.setViewportSize({width:390,height:844});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"Mobile page overflows viewport");
